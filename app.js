@@ -11,6 +11,7 @@
 // lib/ is Open UV-5R Mini's web flasher code (flasher.js with two HRL fixes): https://github.com/MegaTheLEGEND/Open-UV5R-Mini
 
 import { prepareImage, sha256, KINDS, ufwcheck, checkImage, applyPatch } from './lib/ufw.js';
+import { soundFix } from './lib/soundfix.js';
 import { fetchStock, fetchPatch } from './lib/fetchstock.js';
 import { flashRadio, WebSerialLink, APP_BAUD } from './lib/flasher.js';
 
@@ -96,6 +97,12 @@ $('b-flash').addEventListener('click', async () => {
     }
     for (const [what, ok, detail] of checks) log(`  ${ok ? 'OK ' : 'NO '} ${what}: ${detail}`);
     if (!checks.every(c => c[1])) throw new Error('a check failed, so nothing was sent to the radio');
+    // HRL: some radios' factory voice prompts differ from the update file's, and the loader then refuses at the end
+    // (0x88, black screen). Make the checksum cover only what is written (lib/soundfix.js).
+    let how;
+    [img, how] = soundFix(img);
+    if (!ufwcheck(img).ok) throw new Error('the voice-prompt fix failed its CRC check, so nothing was sent to the radio');
+    log(`  OK  Voice prompts: ${how === 'fixed' ? 'checksum set to the written part (works with any factory prompts)' : 'already fixed'}`);
     status('Flashing: keep the cable in and the radio on.');
     link = new WebSerialLink(port);
     await link.open(APP_BAUD);
