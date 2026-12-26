@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HRL Firmware for the UV-5G Mini: flash your radio</title>
+<title>HRL Firmware for the UV-5G Mini</title>
 <meta name="description" content="HRL Firmware (WABI) for the Baofeng UV-5G Mini / UV-5R Mini NRFB, from Hamer Radio Labs. Flash it from your browser with the programming cable.">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="style.css">
@@ -11,6 +11,7 @@
 </head>
 <body>
 <main>
+<nav class="top"><a href="index.html" aria-current="page">Home</a> <a href="install.html">New install</a> <a href="update.html">Update</a></nav>
 
 <header>
   <img class="logo" src="img/hrl-logo.png" alt="Hamer Radio Labs, from Bub's Garage" width="900" height="487">
@@ -18,6 +19,19 @@
   <p class="lead">WABI, <em>Way Above Baofeng's Intent</em>: custom firmware for the Baofeng UV-5G Mini and
   UV-5R Mini (NRFB). Flash it right here from Chrome or Edge with the programming cable. Nothing to install.</p>
 </header>
+
+<section class="choose">
+  <h2>What do you want to do?</h2>
+  <div class="cards">
+    <a class="card" href="install.html"><b>New install</b>
+      <span>The radio runs Baofeng's firmware (or Open UV-5R Mini). Puts HRL Firmware on it with the programming cable.</span>
+      <span class="go">Start a new install ›</span></a>
+    <a class="card" href="update.html"><b>Update</b>
+      <span>The radio already runs HRL Firmware. Brings it to the newest version over the cable or Bluetooth; your settings stay.</span>
+      <span class="go">Update my radio ›</span></a>
+  </div>
+  <p class="small">Not sure? Turn the radio on: if the boot screen says <b>WABI</b> or <b>HRL</b>, choose Update.</p>
+</section>
 
 <section>
   <h2>What you get</h2>
@@ -46,139 +60,6 @@
   this onto it.</p>
 </section>
 
-<section>
-  <h2>Before you start</h2>
-  <ul>
-    <li>You need a computer with <b>Chrome or Edge</b> (Windows, Mac, Linux or ChromeOS) and the radio's
-      <b>K1 programming cable</b>. Phones and Safari or Firefox can't do it.</li>
-    <li>Charge the radio first. Close CHIRP or anything else that has the cable open.</li>
-    <li>Your channels and settings stay: flashing replaces the firmware only.</li>
-    <li>This is hobby firmware, free, with no warranty. Flashing any radio carries some risk.</li>
-    <li><b>You're responsible for where you transmit.</b> Only transmit on frequencies your license covers.
-      TX LOCK keeps transmit inside the amateur bands for your region unless you change it.</li>
-  </ul>
-</section>
-
-<section id="flash">
-  <h2>Flash it</h2>
-  <p class="note">For a new radio, or one coming from stock firmware. Already on HRL Firmware? <a href="#update">Update it</a>
-  instead: it's faster and only sends what changed.</p>
-  <div id="nobrowser" class="warn" hidden>This browser can't reach the cable. Open this page in <b>Chrome or Edge on a
-    computer</b>.</div>
-
-  <div class="step"><span class="n">1</span>
-    <div><b>Your radio's stock version</b>
-      <div class="choice">
-        <label><input type="radio" name="kind" value="nrfb05" checked> NRFB V0.05</label>
-        <label><input type="radio" name="kind" value="nrfb"> NRFB V0.04</label>
-      </div>
-      <div class="howto">
-        <b>How to tell which one you have:</b>
-        <ul>
-          <li><b>Stock radio:</b> press <kbd>MENU</kbd>, open <b>Radio Info</b>, and look at the <b>Firmware</b> line:
-            <b>V0.05</b> or <b>V0.04</b>. The boot screen also shows it for a moment as <b>VER:V0.05</b>.</li>
-          <li><b>Already running HRL or Open UV-5R Mini:</b> Radio Info is gone, so pick the version the radio had
-            before you flashed it.</li>
-          <li><b>Not sure?</b> Pick <b>V0.05</b>, which is what the radios ship with now. If it's the wrong one, the radio
-            refuses the file before writing anything ("the image is for another stock version"). Pick the other one and
-            press Flash again.</li>
-        </ul>
-      </div>
-      <details class="own">
-        <summary>Advanced: flash a .ufw file you already have</summary>
-        <p class="small">For a file made for your radio (for example one Bub sent you). The page checks it the same way
-        and flashes it instead of building one.</p>
-        <input type="file" id="f-ufw" accept=".ufw">
-        <span id="f-ufw-name" class="small"></span>
-      </details>
-      <details class="own">
-        <summary>Radio stuck on a black screen?</summary>
-        <p class="small">That's the radio's loader waiting to finish an update; it isn't broken. Turn it off, then on with
-        <b>no keys held</b> (the screen stays black), and press <b>Flash</b> again with the same choices. The page carries
-        on where it stopped. If it still doesn't finish, press <b>Download the byte log</b> and email it to KO6GVH@proton.me.</p>
-      </details>
-      <details class="own">
-        <summary>Advanced: go back to Baofeng's stock firmware</summary>
-        <p class="small">Puts the radio's own firmware back (with the small update loader added, so it can be flashed
-        again later). Also a way out of a black screen that won't take HRL.</p>
-        <label class="ack"><input type="checkbox" id="stock"> Flash Baofeng's stock firmware instead of HRL</label>
-      </details>
-      <p class="small">The page downloads Baofeng's own update file for that version (straight from where it's
-      published, checked against a known fingerprint) and puts HRL Firmware into it, on your computer. This site
-      never holds Baofeng's firmware.</p>
-    </div>
-  </div>
-
-  <div class="step"><span class="n">2</span>
-    <div><b>Put the radio in update mode</b>
-      <p>Plug the cable into the radio and the computer. Switch the radio off. Hold <kbd>PTT</kbd> and the <kbd>=</kbd> side key,
-      switch it on, and let go when it shows <b>UPDATE</b>.</p>
-    </div>
-  </div>
-
-  <div class="step"><span class="n">3</span>
-    <div><b>Flash</b>
-      <label class="ack"><input type="checkbox" id="ack-kind"> My radio shows <b>5RMINI NRFB</b> when switched on
-        with 8 held.</label>
-      <label class="ack"><input type="checkbox" id="ack-risk"> I understand this is hobby firmware and I flash it at my
-        own risk.</label>
-      <div class="buttons">
-        <button id="b-flash" disabled>Flash HRL Firmware</button>
-        <button id="b-cancel" class="ghost" disabled>Cancel</button>
-      </div>
-      <p class="small">Pick the cable's port when Chrome asks (often <i>USB Serial</i>, <i>CH340</i> or <i>CP2102</i>).</p>
-      <progress id="progress" max="1" value="0"></progress>
-      <div id="status" class="status"></div>
-      <pre id="log" class="log" aria-live="polite"></pre>
-      <button id="b-trace" class="ghost small-btn" disabled>Download the byte log</button>
-    </div>
-  </div>
-
-  <h3>If it stops part-way</h3>
-  <p>Leave the cable in, switch the radio off and on with <b>no keys held</b> (the screen stays dark), and press
-  Flash again. The radio's loader picks up where it stopped.</p>
-</section>
-
-<section id="update">
-  <h2>Already on HRL Firmware? Update it</h2>
-  <p>For a radio that already runs HRL Firmware, the update sends only what changed. The radio keeps running its
-  firmware while the update comes in, and only swaps it in once all of it has arrived and checked out. If the link
-  drops halfway, nothing has changed. Channels, settings and themes stay.</p>
-
-  <div class="step"><span class="n">1</span>
-    <div><b>Switch the radio on normally</b>
-      <p>No keys held, just the main screen. Charge it to 30 % or more.</p>
-    </div>
-  </div>
-
-  <div class="step"><span class="n">2</span>
-    <div><b>Connect</b>
-      <p><b>Cable (computer, Chrome or Edge):</b> plug in the K1 cable, then press <b>Update over the cable</b> and pick
-      its port.</p>
-      <p><b>Bluetooth (Android phone, Chrome):</b> on the radio, open <b>MENU › BLUETOOTH</b> and set <b>BLUETOOTH</b> to <b>ON</b>. The first time,
-      pair the phone when the radio shows its code. Then press <b>Update over Bluetooth</b> and pick the radio.</p>
-      <div class="buttons">
-        <button id="b-up-cable">Update over the cable</button>
-        <button id="b-up-ble">Update over Bluetooth</button>
-      </div>
-      <div id="up-nolink" class="small" hidden></div>
-    </div>
-  </div>
-
-  <div class="step"><span class="n">3</span>
-    <div><b>Press MENU on the radio</b>
-      <p>When the radio shows <b>UPDATE AVAILABLE</b>, press <kbd>MENU</kbd>. Keep it on until it restarts by itself.</p>
-      <progress id="up-progress" max="1" value="0"></progress>
-      <div id="up-status" class="status"></div>
-      <pre id="up-log" class="log" aria-live="polite"></pre>
-    </div>
-  </div>
-
-  <p class="small">Prefer a terminal? Each <a href="https://github.com/BubsGarage/hrl-firmware/releases">release</a>
-  has a zip with <code>hrl-install.py</code>: unzip it and run <code>python3 hrl-install.py</code> with the radio on and
-  the cable in.</p>
-</section>
-
 <footer>
   <p><b>HRL Firmware</b> by Hamer Radio Labs, a Bub's Garage project.
     <a href="https://www.bubs-garage.com">bubs-garage.com</a> ·
@@ -191,9 +72,7 @@
     redistributed unmodified under <a href="vendor/mm9pdy/LICENSE.md">its licence</a>. Baofeng's stock firmware is
     downloaded by your browser and stays Baofeng's. Baofeng didn't make HRL Firmware and doesn't support it.</p>
 </footer>
-
 </main>
-<script type="module" src="app.js"></script>
-<script type="module" src="update.js"></script>
+<script type="module">fetch("firmware/latest.json",{cache:"no-cache"}).then(r=>r.json()).then(L=>{document.getElementById("ver-top").textContent=L.version}).catch(()=>{});</script>
 </body>
 </html>
