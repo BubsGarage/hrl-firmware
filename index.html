@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRL Firmware for the UV-5G Mini: flash your radio</title>
+<meta name="description" content="HRL Firmware (WABI) for the Baofeng UV-5G Mini / UV-5R Mini NRFB, from Hamer Radio Labs. Flash it from your browser with the programming cable.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23000%22/%3E%3Crect y=%223%22 width=%2216%22 height=%223%22 fill=%22%23e8452c%22/%3E%3Crect y=%227%22 width=%2216%22 height=%223%22 fill=%22%23f28c28%22/%3E%3Crect y=%2211%22 width=%2216%22 height=%223%22 fill=%22%23f5c518%22/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+
+<header>
+  <div class="logo" aria-label="Hamer Radio Labs">
+    <div class="ham"><span>HAM</span>er</div>
+    <div class="radio">RADIO</div>
+    <div class="labs">LABS</div>
+    <div class="from">FROM BUB'S GARAGE</div>
+  </div>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>HRL Firmware <span id="ver-top" class="ver"></span></h1>
+  <p class="lead">WABI, <em>Way Above Baofeng's Intent</em>: custom firmware for the Baofeng UV-5G Mini and
+  UV-5R Mini (NRFB). Flash it right here from Chrome or Edge with the programming cable. Nothing to install.</p>
+</header>
+
+<section>
+  <h2>What you get</h2>
+  <ul class="cols">
+    <li><b>15 HRL color themes</b>, night mode, and a screensaver</li>
+    <li><b>Ham bands</b> on the GMRS-locked radio (TX LOCK by region)</li>
+    <li><b>PACKET</b>: a KISS TNC for PocketPacket over Bluetooth, or a computer over the cable</li>
+    <li><b>APRS</b> TNC mode with a message alert</li>
+    <li><b>CW</b>: type to send, and it reads CW it hears</li>
+    <li><b>SSB</b> and AM receive, S-meter in S-units or dBm</li>
+    <li><b>BAND SCOPE</b> and <b>SIGNAL FIND</b></li>
+    <li>NOAA weather, FM broadcast radio, battery page and more</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Will it work on my radio?</h2>
+  <p>It's made for the <b>5RMINI NRFB</b> kind of UV-5R Mini, sold as the UV-5G Mini (GMRS) and others. Check yours:</p>
+  <ol>
+    <li>Switch the radio off. Hold <kbd>8</kbd> and switch it on. For a second the screen shows <b>5RMINI NRF</b> or
+      <b>5RMINI NRFB</b>. It must say <b>NRFB</b>.</li>
+    <li>Find its stock firmware version: <b>MENU › Radio Info</b> shows <b>V0.04</b> or <b>V0.05</b>, or the boot screen
+      says <b>VER:V0.05</b>. Already running HRL or Open UV-5R Mini? Pick the version it came with.</li>
+  </ol>
+  <p class="note">Tested on a UV-5G Mini, NRFB V0.05. The plain NRF kind is <b>not</b> supported yet: don't flash
+  this onto it.</p>
+</section>
+
+<section>
+  <h2>Before you start</h2>
+  <ul>
+    <li>You need a computer with <b>Chrome or Edge</b> (Windows, Mac, Linux or ChromeOS) and the radio's
+      <b>K1 programming cable</b>. Phones and Safari or Firefox can't do it.</li>
+    <li>Charge the radio first. Close CHIRP or anything else that has the cable open.</li>
+    <li>Your channels and settings stay: flashing replaces the firmware only.</li>
+    <li>This is hobby firmware, free, with no warranty. Flashing any radio carries some risk.</li>
+    <li><b>You're responsible for where you transmit.</b> Only transmit on frequencies your license covers.
+      TX LOCK keeps transmit inside the amateur bands for your region unless you change it.</li>
+  </ul>
+</section>
+
+<section id="flash">
+  <h2>Flash it</h2>
+  <div id="nobrowser" class="warn" hidden>This browser can't reach the cable. Open this page in <b>Chrome or Edge on a
+    computer</b>.</div>
+
+  <div class="step"><span class="n">1</span>
+    <div><b>Your radio's stock version</b>
+      <div class="choice">
+        <label><input type="radio" name="kind" value="nrfb05" checked> NRFB V0.05</label>
+        <label><input type="radio" name="kind" value="nrfb"> NRFB V0.04</label>
+      </div>
+      <p class="small">The page downloads Baofeng's own update file for that version (straight from where it's
+      published, checked against a known fingerprint) and puts HRL Firmware into it, on your computer. This site
+      never holds Baofeng's firmware.</p>
+    </div>
+  </div>
+
+  <div class="step"><span class="n">2</span>
+    <div><b>Put the radio in update mode</b>
+      <p>Plug the cable into the radio and the computer. Switch the radio off. Hold <kbd>PTT</kbd> and the <kbd>=</kbd> side key,
+      switch it on, and let go when it shows <b>UPDATE</b>.</p>
+    </div>
+  </div>
+
+  <div class="step"><span class="n">3</span>
+    <div><b>Flash</b>
+      <label class="ack"><input type="checkbox" id="ack-kind"> My radio shows <b>5RMINI NRFB</b> when switched on
+        with 8 held.</label>
+      <label class="ack"><input type="checkbox" id="ack-risk"> I understand this is hobby firmware and I flash it at my
+        own risk.</label>
+      <div class="buttons">
+        <button id="b-flash" disabled>Flash HRL Firmware</button>
+        <button id="b-cancel" class="ghost" disabled>Cancel</button>
+      </div>
+      <p class="small">Pick the cable's port when Chrome asks (often <i>USB Serial</i>, <i>CH340</i> or <i>CP2102</i>).</p>
+      <progress id="progress" max="1" value="0"></progress>
+      <div id="status" class="status"></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+      <button id="b-trace" class="ghost small-btn" disabled>Download the byte log</button>
+    </div>
+  </div>
+
+  <h3>If it stops part-way</h3>
+  <p>Leave the cable in, switch the radio off and on with <b>no keys held</b> (the screen stays dark), and press
+  Flash again. The radio's loader picks up where it stopped.</p>
+</section>
+
+<section>
+  <h2>Already on HRL Firmware?</h2>
+  <p>You can flash the newest version here the same way. Or update from a terminal with the installer from the
+  <a href="https://github.com/BubsGarage/hrl-firmware/releases">releases page</a>: unzip it and run
+  <code>python3 hrl-install.py</code> with the radio switched on normally.</p>
+</section>
+
+<footer>
+  <p><b>HRL Firmware</b> by Hamer Radio Labs, a Bub's Garage project.
+    <a href="https://www.bubs-garage.com">bubs-garage.com</a> ·
+    <a href="https://github.com/BubsGarage/hrl-firmware">GitHub</a></p>
+  <p>Made from <b>Open UV-5R Mini</b> by MegaTheLEGEND and contributors:
+    <a href="https://github.com/MegaTheLEGEND/Open-UV5R-Mini">github.com/MegaTheLEGEND/Open-UV5R-Mini</a>.
+    This flasher uses that project's update code. MIT licence with the Commons Clause: free to use and share, not to
+    be sold (<a href="LICENSE.md">licence</a>).</p>
+  <p>The update loader is MM9PDY's, from <a href="https://github.com/pskillen/mm9pdy-firmware">Codeplug Studio</a>,
+    redistributed unmodified under <a href="vendor/mm9pdy/LICENSE.md">its licence</a>. Baofeng's stock firmware is
+    downloaded by your browser and stays Baofeng's. Baofeng didn't make HRL Firmware and doesn't support it.</p>
+</footer>
+
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

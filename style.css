@@ -1,0 +1,60 @@
+:root {
+  color-scheme: dark;
+  --bg: #000; --panel: #0c0c0c; --ink: #e8e4da; --dim: #a8a296; --frame: #3a3a3a;
+  --red: #e8452c; --orange: #f28c28; --yellow: #f5c518; --hot: #ffaf00; --good: #5fd75f; --bad: #ff5f5f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+main { max-width: 860px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: var(--hot); }
+h1 { font-size: 34px; line-height: 1.1; margin: 18px 0 8px; color: var(--hot); }
+h1 .ver { color: var(--dim); font-size: 22px; }
+h2 { font-size: 22px; color: var(--hot); margin: 44px 0 12px; border-bottom: 2px solid var(--frame); padding-bottom: 6px; }
+h3 { font-size: 17px; color: var(--orange); margin: 28px 0 6px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 17px; }
+kbd { border: 1px solid var(--frame); border-bottom-width: 3px; padding: 0 6px; border-radius: 3px; background: #151515; }
+code { background: #151515; padding: 0 4px; }
+
+header { padding-top: 40px; }
+.logo { display: inline-block; line-height: 1; letter-spacing: 1px; font-weight: 800; font-family: system-ui, sans-serif; }
+.logo .ham { font-size: 44px; font-style: italic; color: transparent;
+  background: repeating-linear-gradient(180deg, var(--red) 0 5px, #000 5px 7px, var(--orange) 7px 12px, #000 12px 14px, var(--yellow) 14px 19px, #000 19px 21px);
+  -webkit-background-clip: text; background-clip: text; }
+.logo .ham span { font-size: 52px; }
+.logo .radio { font-size: 34px; color: var(--orange); padding-left: 22px; font-style: italic; }
+.logo .labs { font-size: 34px; color: var(--yellow); padding-left: 44px; font-style: italic; }
+.logo .from { font-size: 11px; letter-spacing: 4px; color: var(--dim); margin-top: 8px; font-weight: 600; }
+.stripes { display: grid; gap: 5px; margin: 22px 0 8px; max-width: 380px; }
+.stripes i { height: 9px; display: block; }
+.stripes i:nth-child(1) { background: var(--red); }
+.stripes i:nth-child(2) { background: var(--orange); }
+.stripes i:nth-child(3) { background: var(--yellow); }
+
+.cols { columns: 2 300px; column-gap: 32px; padding-left: 1.2em; }
+.cols li { break-inside: avoid; margin-bottom: 6px; }
+.note { border-left: 4px solid var(--orange); padding: 6px 12px; background: var(--panel); }
+.warn { border: 2px solid var(--bad); padding: 10px 14px; margin-bottom: 16px; }
+.small { font-size: 14px; color: var(--dim); }
+
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; margin: 18px 0; padding: 16px; border: 2px solid var(--frame); background: var(--panel); }
+.step .n { width: 32px; height: 32px; display: grid; place-items: center; background: var(--hot); color: #000; font-weight: 800; }
+.choice { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 10px 0; }
+.choice label, .ack { cursor: pointer; }
+.ack { display: block; margin: 8px 0; }
+input[type=radio], input[type=checkbox] { accent-color: var(--hot); width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.buttons { display: flex; gap: 12px; margin: 14px 0 6px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 700; min-height: 46px; padding: 0 22px; background: var(--hot); color: #000; border: 0; cursor: pointer; }
+button:disabled { background: #3a3a3a; color: #777; cursor: not-allowed; }
+button.ghost { background: transparent; color: var(--hot); border: 2px solid var(--hot); }
+button.ghost:disabled { color: #555; border-color: #333; }
+.small-btn { min-height: 34px; font-size: 13px; padding: 0 12px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+progress { width: 100%; height: 14px; margin-top: 10px; accent-color: var(--hot); }
+.status { margin: 10px 0; font-weight: 700; min-height: 1.5em; }
+.status.good { color: var(--good); }
+.status.bad { color: var(--bad); }
+.log { background: #050505; border: 1px solid var(--frame); padding: 10px; font-size: 13px; max-height: 280px; overflow: auto; white-space: pre-wrap; color: #cfcab9; min-height: 3em; }
+
+footer { margin-top: 56px; border-top: 2px solid var(--frame); padding-top: 14px; font-size: 13px; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

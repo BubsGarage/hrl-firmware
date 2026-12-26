@@ -1,0 +1,115 @@
+// HRL Firmware flasher page. By Hamer Radio Labs, a Bub's Garage project.
+//
+// What happens when Flash is pressed, all in this browser:
+//   1. firmware/latest.json names the newest HRL build; the .bin is fetched and checked against its SHA-256.
+//   2. Baofeng's stock update file for the chosen radio version is fetched from where it is published (MEGA) and
+//      MM9PDY's loader patch from this site's unmodified copy, each checked against its pinned SHA-256
+//      (lib/fetchstock.js). This site never holds Baofeng's firmware.
+//   3. The patch adds the update loader to the stock file, HRL goes into its app slot, and every check of the
+//      upstream flasher runs (lib/ufw.js prepareImage: CRCs, loader, kind, stock bytes, update mode).
+//   4. The radio, in update mode, is flashed over Web Serial (lib/flasher.js).
+// lib/ is Open UV-5R Mini's web flasher code, unchanged: https://github.com/MegaTheLEGEND/Open-UV5R-Mini
+
+import { prepareImage, sha256, KINDS } from './lib/ufw.js';
+import { fetchStock, fetchPatch } from './lib/fetchstock.js';
+import { flashRadio, WebSerialLink, APP_BAUD } from './lib/flasher.js';
+
+const $ = id => document.getElementById(id);
+const BASE = new URL('.', import.meta.url).href;
+const state = { latest: null, bin: null, flashing: false, cancel: false, trace: [], cache: {} };
+
+const log = t => { const l = $('log'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; };
+const status = (t, kind = '') => { const s = $('status'); s.textContent = t; s.className = 'status ' + kind; };
+const kind = () => document.querySelector('input[name=kind]:checked').value;
+const canSerial = 'serial' in navigator;
+
+function refresh() {
+  $('b-flash').disabled = state.flashing || !canSerial || !state.bin || !$('ack-kind').checked || !$('ack-risk').checked;
+  $('b-cancel').disabled = !state.flashing;
+  $('b-trace').disabled = !state.trace.length;
+  for (const e of document.querySelectorAll('input')) e.disabled = state.flashing;
+}
+
+async function loadLatest() {
+  try {
+    const r = await fetch(BASE + 'firmware/latest.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('latest.json: ' + r.status);
+    const L = await r.json();
+    const b = await fetch(BASE + 'firmware/' + L.file);
+    if (!b.ok) throw new Error(L.file + ': ' + b.status);
+    const bin = new Uint8Array(await b.arrayBuffer());
+    if (await sha256(bin) !== L.sha256) throw new Error(L.file + ' is damaged (SHA-256 differs). Reload the page.');
+    state.latest = L; state.bin = bin;
+    $('ver-top').textContent = L.version;
+    $('b-flash').textContent = 'Flash HRL Firmware ' + L.version;
+    status(`Ready: HRL Firmware ${L.version} (${L.date}).`);
+  } catch (e) {
+    status('Could not load the firmware: ' + e.message, 'bad');
+  }
+  refresh();
+}
+
+// the stock file and patch for a kind, kept for a second try
+async function outsideFiles(k) {
+  if (state.cache[k]) return state.cache[k];
+  log(`Downloading Baofeng's stock file for NRFB ${KINDS[k].stockName}...`);
+  let shown = -1;
+  const stock = await fetchStock(k, (got, total) => {
+    const p = total ? Math.floor(got * 100 / total) : 0;
+    if (p >= shown + 25) { shown = p; log(`  ${p} %`); }
+  });
+  log('  checked: it is ' + KINDS[k].stockFile);
+  log("Loading MM9PDY's loader patch...");
+  const patch = await fetchPatch(k, BASE);
+  log('  checked.');
+  return (state.cache[k] = { stock, patch });
+}
+
+$('b-flash').addEventListener('click', async () => {
+  if ($('b-flash').disabled) return;
+  const k = kind();
+  state.flashing = true; state.cancel = false; state.trace = [];
+  $('log').textContent = ''; $('progress').value = 0;
+  status('Preparing...');
+  refresh();
+  let link, port;
+  try {
+    // ask for the port first: Chrome only allows it straight after the click
+    port = await navigator.serial.requestPort();
+    const { stock, patch } = await outsideFiles(k);
+    log(`Putting HRL Firmware ${state.latest.version} into it...`);
+    const { img, checks } = await prepareImage(stock, patch, state.bin, k);
+    for (const [what, ok, detail] of checks) log(`  ${ok ? 'OK ' : 'NO '} ${what}: ${detail}`);
+    if (!checks.every(c => c[1])) throw new Error('a check failed, so nothing was sent to the radio');
+    status('Flashing: keep the cable in and the radio on.');
+    link = new WebSerialLink(port);
+    await link.open(APP_BAUD);
+    const [ok, text] = await flashRadio(link, img, {
+      log, progress: p => { $('progress').value = p; }, cancelled: () => state.cancel, trace: l => state.trace.push(l),
+    });
+    log((ok ? 'OK: ' : 'NOT DONE: ') + text);
+    status(ok ? `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.` : 'Not done: ' + text,
+      ok ? 'good' : 'bad');
+  } catch (e) {
+    const m = e.name === 'NotFoundError' ? 'No port was picked.' : e.message;
+    log('Stopped: ' + m);
+    status('Stopped: ' + m, 'bad');
+    if (/open/i.test(m)) log('Another program probably has the cable open (CHIRP, a serial monitor, or this page in another tab). Close it and press Flash again.');
+  }
+  if (link) await link.close();
+  state.flashing = false;
+  refresh();
+});
+
+$('b-cancel').addEventListener('click', () => { state.cancel = true; });
+$('b-trace').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([state.trace.join('\n') + '\n'], { type: 'text/plain' }));
+  a.download = 'hrl-flash-log.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+for (const e of document.querySelectorAll('input')) e.addEventListener('change', refresh);
+
+$('nobrowser').hidden = canSerial;
+loadLatest();
