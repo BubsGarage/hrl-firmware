@@ -10,7 +10,7 @@
 //   4. The radio, in update mode, is flashed over Web Serial (lib/flasher.js).
 // lib/ is Open UV-5R Mini's web flasher code (flasher.js with two HRL fixes): https://github.com/MegaTheLEGEND/Open-UV5R-Mini
 
-import { prepareImage, sha256, KINDS } from './lib/ufw.js';
+import { prepareImage, sha256, KINDS, ufwcheck, checkImage } from './lib/ufw.js';
 import { fetchStock, fetchPatch } from './lib/fetchstock.js';
 import { flashRadio, WebSerialLink, APP_BAUD } from './lib/flasher.js';
 
@@ -76,9 +76,18 @@ $('b-flash').addEventListener('click', async () => {
   try {
     // ask for the port first: Chrome only allows it straight after the click
     port = await navigator.serial.requestPort();
-    const { stock, patch } = await outsideFiles(k);
-    log(`Putting HRL Firmware ${state.latest.version} into it...`);
-    const { img, checks } = await prepareImage(stock, patch, state.bin, k);
+    let img, checks;
+    const own = $('f-ufw').files[0];
+    if (own) {                               // a .ufw of the user's own: the same checks, against itself for the stock bytes
+      img = new Uint8Array(await own.arrayBuffer());
+      log(`Using ${own.name} (${img.length} bytes).`);
+      if (!ufwcheck(img).ok) throw new Error('that file fails its own CRC check, so nothing was sent to the radio');
+      checks = (await checkImage(img, img, k)).filter(c => c[0] !== 'Stock bytes' && c[0] !== 'Update mode');   // both compare it with itself here
+    } else {
+      const { stock, patch } = await outsideFiles(k);
+      log(`Putting HRL Firmware ${state.latest.version} into it...`);
+      ({ img, checks } = await prepareImage(stock, patch, state.bin, k));
+    }
     for (const [what, ok, detail] of checks) log(`  ${ok ? 'OK ' : 'NO '} ${what}: ${detail}`);
     if (!checks.every(c => c[1])) throw new Error('a check failed, so nothing was sent to the radio');
     status('Flashing: keep the cable in and the radio on.');
@@ -88,7 +97,7 @@ $('b-flash').addEventListener('click', async () => {
       log, progress: p => { $('progress').value = p; }, cancelled: () => state.cancel, trace: l => state.trace.push(l),
     });
     log((ok ? 'OK: ' : 'NOT DONE: ') + text);
-    status(ok ? `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.` : 'Not done: ' + text,
+    status(ok ? (own ? 'Done: the file is on the radio. It restarts by itself.' : `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.`) : 'Not done: ' + text,
       ok ? 'good' : 'bad');
   } catch (e) {
     const m = e.name === 'NotFoundError' ? 'No port was picked.' : e.message;
@@ -110,6 +119,7 @@ $('b-trace').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 for (const e of document.querySelectorAll('input')) e.addEventListener('change', refresh);
+$('f-ufw').addEventListener('change', () => { const f = $('f-ufw').files[0]; $('f-ufw-name').textContent = f ? 'Will flash ' + f.name : ''; });
 
 $('nobrowser').hidden = canSerial;
 loadLatest();
