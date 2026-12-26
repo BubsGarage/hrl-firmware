@@ -8,7 +8,7 @@
 //   3. The patch adds the update loader to the stock file, HRL goes into its app slot, and every check of the
 //      upstream flasher runs (lib/ufw.js prepareImage: CRCs, loader, kind, stock bytes, update mode).
 //   4. The radio, in update mode, is flashed over Web Serial (lib/flasher.js).
-// lib/ is Open UV-5R Mini's web flasher code, unchanged: https://github.com/MegaTheLEGEND/Open-UV5R-Mini
+// lib/ is Open UV-5R Mini's web flasher code (flasher.js with two HRL fixes): https://github.com/MegaTheLEGEND/Open-UV5R-Mini
 
 import { prepareImage, sha256, KINDS } from './lib/ufw.js';
 import { fetchStock, fetchPatch } from './lib/fetchstock.js';

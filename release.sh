@@ -23,6 +23,14 @@ cat > firmware/latest.json <<J
   "notes": "$short"
 }
 J
+python3 - "$ver" "$sha" <<'P'
+import json, sys
+v, sha = sys.argv[1], sys.argv[2]
+idx = json.load(open('firmware/index.json'))
+idx['versions'] = [x for x in idx['versions'] if x['version'] != v] + [{'version': v, 'file': 'hrl-%s.bin' % v, 'sha256': sha}]
+idx['latest'] = v
+json.dump(idx, open('firmware/index.json', 'w'), indent=1)
+P
 git add -A
 git commit -m "HRL Firmware $ver"
 git push

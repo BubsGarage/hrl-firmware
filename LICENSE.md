@@ -4,7 +4,8 @@ HRL Firmware and this flasher page are made from Open UV-5R Mini by MegaTheLEGEN
 https://github.com/MegaTheLEGEND/Open-UV5R-Mini, and are shared under its licence below. HRL's own changes
 (Hamer Radio Labs, a Bub's Garage project) are shared under the same terms. Free to use and share; not to be sold.
 
-`lib/ufw.js`, `lib/flasher.js` and `lib/fetchstock.js` are Open UV-5R Mini's web flasher code, unchanged.
+`lib/ufw.js`, `lib/flasher.js`, `lib/fetchstock.js`, `lib/updater.js`, `lib/patch.js` and `lib/remote.js` are Open UV-5R
+Mini's web flasher and updater code; `lib/flasher.js` has two HRL fixes, marked at its top, and the rest is unchanged.
 `vendor/mm9pdy/` holds MM9PDY's loader patches, unmodified, under their own licence (`vendor/mm9pdy/LICENSE.md`).
 Baofeng's stock firmware is not in this repository: the page downloads it in the user's browser.
 

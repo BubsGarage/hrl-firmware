@@ -6,7 +6,8 @@ Hamer Radio Labs, a Bub's Garage project.
 **Flash it from your browser:** https://bubsgarage.github.io/hrl-firmware/
 (Chrome or Edge on a computer, plus the K1 programming cable.)
 
-Already on HRL Firmware? Each [release](https://github.com/BubsGarage/hrl-firmware/releases) also has a zip with a
+Already on HRL Firmware? The same page updates it over the cable or Bluetooth (Android Chrome), sending only what
+changed. Each [release](https://github.com/BubsGarage/hrl-firmware/releases) also has a zip with a
 terminal installer: unzip it and run `python3 hrl-install.py` with the radio switched on normally.
 
 ## How the flasher works
@@ -19,7 +20,7 @@ holds Baofeng's firmware.
 ## Credits
 
 - Made from [Open UV-5R Mini](https://github.com/MegaTheLEGEND/Open-UV5R-Mini) by MegaTheLEGEND and contributors.
-  The flasher code in `lib/` is theirs, unchanged.
+  The flasher and updater code in `lib/` is theirs (`lib/flasher.js` with two HRL fixes, marked at its top).
 - Update loader: [MM9PDY's Codeplug Studio](https://github.com/pskillen/mm9pdy-firmware), unmodified (`vendor/mm9pdy`).
 - Licence: MIT with the Commons Clause and a credit condition ([LICENSE.md](LICENSE.md)). Free to use and share, not
   to be sold.
@@ -30,5 +31,5 @@ Baofeng didn't make HRL Firmware and doesn't support it. Only transmit where you
 
     ./release.sh 1.5.3 ~/Downloads/hrl-firmware-1.5.3.zip
 
-It copies the new build into `firmware/`, points `latest.json` at it, pushes the site, and makes the GitHub release
+It copies the new build into `firmware/`, adds it to `index.json` and points `latest.json` at it, pushes the site, and makes the GitHub release
 with the installer zip attached.

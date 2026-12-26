@@ -61,6 +61,8 @@
 
 <section id="flash">
   <h2>Flash it</h2>
+  <p class="note">For a new radio, or one coming from stock firmware. Already on HRL Firmware? <a href="#update">Update it</a>
+  instead: it's faster and only sends what changed.</p>
   <div id="nobrowser" class="warn" hidden>This browser can't reach the cable. Open this page in <b>Chrome or Edge on a
     computer</b>.</div>
 
@@ -118,11 +120,44 @@
   Flash again. The radio's loader picks up where it stopped.</p>
 </section>
 
-<section>
-  <h2>Already on HRL Firmware?</h2>
-  <p>You can flash the newest version here the same way. Or update from a terminal with the installer from the
-  <a href="https://github.com/BubsGarage/hrl-firmware/releases">releases page</a>: unzip it and run
-  <code>python3 hrl-install.py</code> with the radio switched on normally.</p>
+<section id="update">
+  <h2>Already on HRL Firmware? Update it</h2>
+  <p>For a radio that already runs HRL Firmware, the update sends only what changed. The radio keeps running its
+  firmware while the update comes in, and only swaps it in once all of it has arrived and checked out. If the link
+  drops halfway, nothing has changed. Channels, settings and themes stay.</p>
+
+  <div class="step"><span class="n">1</span>
+    <div><b>Switch the radio on normally</b>
+      <p>No keys held, just the main screen. Charge it to 30 % or more.</p>
+    </div>
+  </div>
+
+  <div class="step"><span class="n">2</span>
+    <div><b>Connect</b>
+      <p><b>Cable (computer, Chrome or Edge):</b> plug in the K1 cable, then press <b>Update over the cable</b> and pick
+      its port.</p>
+      <p><b>Bluetooth (Android phone, Chrome):</b> on the radio, turn on <b>MENU › SYSTEM › BLUETOOTH</b>. The first time,
+      pair the phone when the radio shows its code. Then press <b>Update over Bluetooth</b> and pick the radio.</p>
+      <div class="buttons">
+        <button id="b-up-cable">Update over the cable</button>
+        <button id="b-up-ble">Update over Bluetooth</button>
+      </div>
+      <div id="up-nolink" class="small" hidden></div>
+    </div>
+  </div>
+
+  <div class="step"><span class="n">3</span>
+    <div><b>Press MENU on the radio</b>
+      <p>When the radio shows <b>UPDATE AVAILABLE</b>, press <kbd>MENU</kbd>. Keep it on until it restarts by itself.</p>
+      <progress id="up-progress" max="1" value="0"></progress>
+      <div id="up-status" class="status"></div>
+      <pre id="up-log" class="log" aria-live="polite"></pre>
+    </div>
+  </div>
+
+  <p class="small">Prefer a terminal? Each <a href="https://github.com/BubsGarage/hrl-firmware/releases">release</a>
+  has a zip with <code>hrl-install.py</code>: unzip it and run <code>python3 hrl-install.py</code> with the radio on and
+  the cable in.</p>
 </section>
 
 <footer>
@@ -140,5 +175,6 @@
 
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="update.js"></script>
 </body>
 </html>
