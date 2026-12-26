@@ -1,7 +1,7 @@
 {
-  "version": "1.5.3",
-  "file": "hrl-1.5.3.bin",
-  "sha256": "8798ed52223fdbd23404741462087f4100db2eec38b38dbaa1220b0d9cc12e1f",
+  "version": "1.5.4",
+  "file": "hrl-1.5.4.bin",
+  "sha256": "92984ab6e2f1c0b2936ab20913ab73bca43973a78578a0cd7cbe51b3f988c4b0",
   "date": "2026-12-26",
-  "notes": "Only the version number (a test of the update over Bluetooth). Everything else is as 1.5.2."
+  "notes": "new defaults. TX LOCK starts at HAM+GMRS (was HAM only). The = key: one press WEATHER, two presses NIGHT mode, held CW (was held = monitor). Anything you set yourself in SYSTEM -> BUTTON MAP or TX LOCK stays as you set it."
 }
