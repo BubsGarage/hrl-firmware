@@ -91,6 +91,12 @@
         <input type="file" id="f-ufw" accept=".ufw">
         <span id="f-ufw-name" class="small"></span>
       </details>
+      <details class="own">
+        <summary>Advanced: go back to Baofeng's stock firmware</summary>
+        <p class="small">Puts the radio's own firmware back (with the small update loader added, so it can be flashed
+        again later). Also a way out of a black screen that won't take HRL.</p>
+        <label class="ack"><input type="checkbox" id="stock"> Flash Baofeng's stock firmware instead of HRL</label>
+      </details>
       <p class="small">The page downloads Baofeng's own update file for that version (straight from where it's
       published, checked against a known fingerprint) and puts HRL Firmware into it, on your computer. This site
       never holds Baofeng's firmware.</p>

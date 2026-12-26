@@ -10,7 +10,7 @@
 //   4. The radio, in update mode, is flashed over Web Serial (lib/flasher.js).
 // lib/ is Open UV-5R Mini's web flasher code (flasher.js with two HRL fixes): https://github.com/MegaTheLEGEND/Open-UV5R-Mini
 
-import { prepareImage, sha256, KINDS, ufwcheck, checkImage } from './lib/ufw.js';
+import { prepareImage, sha256, KINDS, ufwcheck, checkImage, applyPatch } from './lib/ufw.js';
 import { fetchStock, fetchPatch } from './lib/fetchstock.js';
 import { flashRadio, WebSerialLink, APP_BAUD } from './lib/flasher.js';
 
@@ -77,8 +77,14 @@ $('b-flash').addEventListener('click', async () => {
     // ask for the port first: Chrome only allows it straight after the click
     port = await navigator.serial.requestPort();
     let img, checks;
-    const own = $('f-ufw').files[0];
-    if (own) {                               // a .ufw of the user's own: the same checks, against itself for the stock bytes
+    const own = $('f-ufw').files[0], stock = $('stock').checked;
+    if (stock) {                             // Baofeng's own firmware, with MM9PDY's loader added (the patched base)
+      const o = await outsideFiles(k);
+      log("Adding the update loader to Baofeng's stock firmware...");
+      img = await applyPatch(o.patch, o.stock);
+      if (!ufwcheck(img).ok) throw new Error('the stock image failed its CRC check, so nothing was sent to the radio');
+      checks = (await checkImage(img, o.stock, k)).filter(c => c[0] !== 'Update mode');
+    } else if (own) {                               // a .ufw of the user's own: the same checks, against itself for the stock bytes
       img = new Uint8Array(await own.arrayBuffer());
       log(`Using ${own.name} (${img.length} bytes).`);
       if (!ufwcheck(img).ok) throw new Error('that file fails its own CRC check, so nothing was sent to the radio');
@@ -97,7 +103,7 @@ $('b-flash').addEventListener('click', async () => {
       log, progress: p => { $('progress').value = p; }, cancelled: () => state.cancel, trace: l => state.trace.push(l),
     });
     log((ok ? 'OK: ' : 'NOT DONE: ') + text);
-    status(ok ? (own ? 'Done: the file is on the radio. It restarts by itself.' : `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.`) : 'Not done: ' + text,
+    status(ok ? (stock ? "Done: Baofeng's stock firmware is on the radio. It restarts by itself." : own ? 'Done: the file is on the radio. It restarts by itself.' : `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.`) : 'Not done: ' + text,
       ok ? 'good' : 'bad');
   } catch (e) {
     const m = e.name === 'NotFoundError' ? 'No port was picked.' : e.message;
