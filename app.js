@@ -17,7 +17,7 @@ import { flashRadio, WebSerialLink, APP_BAUD } from './lib/flasher.js';
 
 const $ = id => document.getElementById(id);
 const BASE = new URL('.', import.meta.url).href;
-const state = { latest: null, bin: null, flashing: false, cancel: false, trace: [], cache: {} };
+const state = { builds: {}, flashing: false, cancel: false, trace: [], cache: {} };
 
 const log = t => { const l = $('log'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; };
 const status = (t, kind = '') => { const s = $('status'); s.textContent = t; s.className = 'status ' + kind; };
@@ -25,24 +25,43 @@ const kind = () => document.querySelector('input[name=kind]:checked').value;
 const canSerial = 'serial' in navigator;
 
 function refresh() {
-  $('b-flash').disabled = state.flashing || !canSerial || !state.bin || !$('ack-kind').checked || !$('ack-risk').checked;
+  $('b-flash').disabled = state.flashing || !canSerial || !build(kind()) || !$('ack-kind').checked || !$('ack-risk').checked;
   $('b-cancel').disabled = !state.flashing;
   $('b-trace').disabled = !state.trace.length;
   for (const e of document.querySelectorAll('input')) e.disabled = state.flashing;
 }
 
+// HRL: NRFB builds come from latest.json (written by release.sh); NRF test builds from nrf.json, one per stock version
+const NRF_KINDS = ['nrf', 'nrfhw10'];
+async function getBin(name, sha) {
+  const b = await fetch(BASE + 'firmware/' + name);
+  if (!b.ok) throw new Error(name + ': ' + b.status);
+  const bin = new Uint8Array(await b.arrayBuffer());
+  if (await sha256(bin) !== sha) throw new Error(name + ' is damaged (SHA-256 differs). Reload the page.');
+  return bin;
+}
+const build = k => state.builds[NRF_KINDS.includes(k) ? k : 'nrfb'];
+function showBuild() {
+  const B = build(kind());
+  if (!B) return;
+  $('ver-top').textContent = B.version;
+  $('b-flash').textContent = 'Flash HRL Firmware ' + B.version + (NRF_KINDS.includes(kind()) ? ' (NRF test)' : '');
+}
 async function loadLatest() {
   try {
     const r = await fetch(BASE + 'firmware/latest.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('latest.json: ' + r.status);
     const L = await r.json();
-    const b = await fetch(BASE + 'firmware/' + L.file);
-    if (!b.ok) throw new Error(L.file + ': ' + b.status);
-    const bin = new Uint8Array(await b.arrayBuffer());
-    if (await sha256(bin) !== L.sha256) throw new Error(L.file + ' is damaged (SHA-256 differs). Reload the page.');
-    state.latest = L; state.bin = bin;
-    $('ver-top').textContent = L.version;
-    $('b-flash').textContent = 'Flash HRL Firmware ' + L.version;
+    state.builds.nrfb = { version: L.version, date: L.date, bin: await getBin(L.file, L.sha256) };
+    try {
+      const n = await fetch(BASE + 'firmware/nrf.json', { cache: 'no-cache' });
+      if (n.ok) {
+        const N = await n.json();
+        for (const [k, F] of Object.entries(N.files))
+          state.builds[k] = { version: N.version, date: N.date, bin: await getBin(F.file, F.sha256) };
+      }
+    } catch (e) { log('NRF builds not loaded: ' + e.message); }
+    showBuild();
     status(`Ready: HRL Firmware ${L.version} (${L.date}).`);
   } catch (e) {
     status('Could not load the firmware: ' + e.message, 'bad');
@@ -53,7 +72,7 @@ async function loadLatest() {
 // the stock file and patch for a kind, kept for a second try
 async function outsideFiles(k) {
   if (state.cache[k]) return state.cache[k];
-  log(`Downloading Baofeng's stock file for NRFB ${KINDS[k].stockName}...`);
+  log(`Downloading Baofeng's stock file for ${KINDS[k].label} ${KINDS[k].stockName}...`);
   let shown = -1;
   const stock = await fetchStock(k, (got, total) => {
     const p = total ? Math.floor(got * 100 / total) : 0;
@@ -92,8 +111,8 @@ $('b-flash').addEventListener('click', async () => {
       checks = (await checkImage(img, img, k)).filter(c => c[0] !== 'Stock bytes' && c[0] !== 'Update mode');   // both compare it with itself here
     } else {
       const { stock, patch } = await outsideFiles(k);
-      log(`Putting HRL Firmware ${state.latest.version} into it...`);
-      ({ img, checks } = await prepareImage(stock, patch, state.bin, k));
+      log(`Putting HRL Firmware ${build(k).version} into it...`);
+      ({ img, checks } = await prepareImage(stock, patch, build(k).bin, k));
     }
     for (const [what, ok, detail] of checks) log(`  ${ok ? 'OK ' : 'NO '} ${what}: ${detail}`);
     if (!checks.every(c => c[1])) throw new Error('a check failed, so nothing was sent to the radio');
@@ -110,7 +129,7 @@ $('b-flash').addEventListener('click', async () => {
       log, progress: p => { $('progress').value = p; }, cancelled: () => state.cancel, trace: l => state.trace.push(l),
     });
     log((ok ? 'OK: ' : 'NOT DONE: ') + text);
-    status(ok ? (stock ? "Done: Baofeng's stock firmware is on the radio. It restarts by itself." : own ? 'Done: the file is on the radio. It restarts by itself.' : `Done: HRL Firmware ${state.latest.version} is on the radio. It restarts by itself.`) : 'Not done: ' + text,
+    status(ok ? (stock ? "Done: Baofeng's stock firmware is on the radio. It restarts by itself." : own ? 'Done: the file is on the radio. It restarts by itself.' : `Done: HRL Firmware ${build(k).version} is on the radio. It restarts by itself.`) : 'Not done: ' + text,
       ok ? 'good' : 'bad');
   } catch (e) {
     const m = e.name === 'NotFoundError' ? 'No port was picked.' : e.message;
@@ -131,7 +150,7 @@ $('b-trace').addEventListener('click', () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
-for (const e of document.querySelectorAll('input')) e.addEventListener('change', refresh);
+for (const e of document.querySelectorAll('input')) e.addEventListener('change', () => { showBuild(); refresh(); });
 $('f-ufw').addEventListener('change', () => { const f = $('f-ufw').files[0]; $('f-ufw-name').textContent = f ? 'Will flash ' + f.name : ''; });
 
 $('nobrowser').hidden = canSerial;

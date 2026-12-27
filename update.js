@@ -68,7 +68,7 @@ async function update(kind) {
     const idx = await getIndex();
     const latest = idx.versions.find(v => v.version === idx.latest);
     const image = await getBin(latest), sys = systemOf(image), head = headOf(sys);
-    if (head.kind !== have.kind) throw new Refused('the radio is the other kind (NRF), which HRL Firmware is not made for.');
+    if (head.kind !== have.kind) throw new Refused('this is an NRF radio: NRF builds are a test for now and update only from the New install page (Flash it).');
     if (head.layout !== have.layout) throw new Refused('this radio needs one full flash first: use Flash it above.');
     status('Finding which version it runs...');
     const cur = await running(have, idx);

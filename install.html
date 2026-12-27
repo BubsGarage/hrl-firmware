@@ -28,15 +28,14 @@
 
 <section>
   <h2>Will it work on my radio?</h2>
-  <p>It's made for the <b>5RMINI NRFB</b> kind of UV-5R Mini, sold as the UV-5G Mini (GMRS) and others. Check yours:</p>
+  <p>It's made for the <b>5RMINI NRFB</b> kind of UV-5R Mini, sold as the UV-5G Mini (GMRS) and others. A <b>test build</b> for the <b>5RMINI NRF</b> kind is here too. Check yours:</p>
   <ol>
     <li>Switch the radio off. Hold <kbd>8</kbd> and switch it on. For a second the screen shows <b>5RMINI NRF</b> or
-      <b>5RMINI NRFB</b>. It must say <b>NRFB</b>.</li>
-    <li>Find its stock firmware version: <b>MENU › Radio Info</b> shows <b>V0.04</b> or <b>V0.05</b>, or the boot screen
-      says <b>VER:V0.05</b>. Already running HRL or Open UV-5R Mini? Pick the version it came with.</li>
+      <b>5RMINI NRFB</b>.</li>
+    <li>Find its stock firmware version: <b>MENU › Radio Info</b> shows the version (NRFB: <b>V0.04</b> or <b>V0.05</b>; NRF: <b>V0.27</b> or <b>V0.26</b>), or the boot screen
+      says it, e.g. <b>VER:V0.05</b>. Already running HRL or Open UV-5R Mini? Pick the version it came with.</li>
   </ol>
-  <p class="note">Tested on a UV-5G Mini, NRFB V0.05. The plain NRF kind is <b>not</b> supported yet: don't flash
-  this onto it.</p>
+  <p class="note">Tested on a UV-5G Mini, NRFB V0.05. <b>NRF is new and not yet tested on a radio</b>: try it only if you're happy to be one of the first. The radio checks the file before it writes anything, and Baofeng's stock firmware can be put back from this page. NRF radios update by flashing here again, not on the Update page (for now).</p>
 </section>
 
 <section>
@@ -64,15 +63,17 @@
       <div class="choice">
         <label><input type="radio" name="kind" value="nrfb05" checked> NRFB V0.05</label>
         <label><input type="radio" name="kind" value="nrfb"> NRFB V0.04</label>
+        <label><input type="radio" name="kind" value="nrf"> NRF V0.27 (test)</label>
+        <label><input type="radio" name="kind" value="nrfhw10"> NRF V0.26 (test)</label>
       </div>
       <div class="howto">
         <b>How to tell which one you have:</b>
         <ul>
           <li><b>Stock radio:</b> press <kbd>MENU</kbd>, open <b>Radio Info</b>, and look at the <b>Firmware</b> line:
-            <b>V0.05</b> or <b>V0.04</b>. The boot screen also shows it for a moment as <b>VER:V0.05</b>.</li>
+            <b>V0.05</b> or <b>V0.04</b> (an NRF radio: <b>V0.27</b> or <b>V0.26</b>). The boot screen also shows it for a moment as <b>VER:V0.05</b>.</li>
           <li><b>Already running HRL or Open UV-5R Mini:</b> Radio Info is gone, so pick the version the radio had
             before you flashed it.</li>
-          <li><b>Not sure?</b> Pick <b>V0.05</b>, which is what the radios ship with now. If it's the wrong one, the radio
+          <li><b>Not sure?</b> On an NRFB, pick <b>V0.05</b>, which is what the radios ship with now. If it's the wrong one, the radio
             refuses the file before writing anything ("the image is for another stock version"). Pick the other one and
             press Flash again.</li>
         </ul>
@@ -105,13 +106,13 @@
   <div class="step"><span class="n">2</span>
     <div><b>Put the radio in update mode</b>
       <p>Plug the cable into the radio and the computer. Switch the radio off. Hold <kbd>PTT</kbd> and the <kbd>=</kbd> side key,
-      switch it on, and let go when it shows <b>UPDATE</b>.</p>
+      switch it on, and let go when it shows <b>UPDATE</b>. (Some NRF V0.26 radios have their two PTT buttons the other way round: if it doesn't show UPDATE, try the other PTT.)</p>
     </div>
   </div>
 
   <div class="step"><span class="n">3</span>
     <div><b>Flash</b>
-      <label class="ack"><input type="checkbox" id="ack-kind"> My radio shows <b>5RMINI NRFB</b> when switched on
+      <label class="ack"><input type="checkbox" id="ack-kind"> My radio shows <b>5RMINI NRFB</b> (or <b>NRF</b>, for an NRF choice above) when switched on
         with 8 held.</label>
       <label class="ack"><input type="checkbox" id="ack-risk"> I understand this is hobby firmware and I flash it at my
         own risk.</label>

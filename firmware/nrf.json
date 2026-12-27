@@ -1,0 +1,15 @@
+{
+  "version": "1.5.10",
+  "date": "2026-12-27",
+  "notes": "First NRF build (test): the same as 1.5.10 for NRFB.",
+  "files": {
+    "nrf": {
+      "file": "hrl-1.5.10-nrf.bin",
+      "sha256": "c672dd3d5086883e8e4618fb5394e70356994d4618e810bfb4a7cbf43b444243"
+    },
+    "nrfhw10": {
+      "file": "hrl-1.5.10-nrf-hw1.0.bin",
+      "sha256": "218d42eaedb33bc4145b0a60ba353378b89f8c302304f5e29be0e5d71738b00d"
+    }
+  }
+}
