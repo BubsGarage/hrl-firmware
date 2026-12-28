@@ -1,7 +1,7 @@
 {
-  "version": "1.5.10",
-  "file": "hrl-1.5.10.bin",
-  "sha256": "5ac51fa7e6e9c39d4a6abd90655a8fc7e3145d44431e05146be0f18fde5fc662",
-  "date": "2026-12-26",
-  "notes": "CW (TONE) receive is much steadier at 700 or 730 Hz: a fixed tone level instead of a moving one (which merged dashes), one odd reading no longer splits or fills an element, no stray E when a signal starts or ends, and a long pause inside a word no longer splits it."
+  "version": "1.5.11",
+  "file": "hrl-1.5.11.bin",
+  "sha256": "e4e6408259e3959179c9c62d326a1ef1cd0600437cee5ae8021caa29d41dd0f1",
+  "date": "2026-12-28",
+  "notes": "TX LOCK and REGION are in the normal menu now, at the end of TRANSMIT (no more switching on with = held to find them). TX LOCK still starts at HAM+GMRS; UNLOCKED is one of its choices."
 }
