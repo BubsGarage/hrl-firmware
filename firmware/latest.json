@@ -1,7 +1,7 @@
 {
-  "version": "1.5.11",
-  "file": "hrl-1.5.11.bin",
-  "sha256": "e4e6408259e3959179c9c62d326a1ef1cd0600437cee5ae8021caa29d41dd0f1",
+  "version": "1.5.12",
+  "file": "hrl-1.5.12.bin",
+  "sha256": "74a728ba26d4a2290fa2a24b5795b6e7eba987aa11984670b87bfd12b088fe78",
   "date": "2026-12-28",
-  "notes": "TX LOCK and REGION are in the normal menu now, at the end of TRANSMIT (no more switching on with = held to find them). TX LOCK still starts at HAM+GMRS; UNLOCKED is one of its choices."
+  "notes": "The flashlight key's second press flashes SOS (... --- ...) instead of strobing. Press again for off."
 }
