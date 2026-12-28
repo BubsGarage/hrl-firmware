@@ -45,7 +45,7 @@ function showBuild() {
   const B = build(kind());
   if (!B) return;
   $('ver-top').textContent = B.version;
-  $('b-flash').textContent = 'Flash HRL Firmware ' + B.version + (NRF_KINDS.includes(kind()) ? ' (NRF test)' : '');
+  $('b-flash').textContent = 'Flash HRL Firmware ' + B.version + (NRF_KINDS.includes(kind()) ? ' (NRF)' : '');
 }
 async function loadLatest() {
   try {

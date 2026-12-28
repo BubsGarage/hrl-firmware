@@ -31,12 +31,12 @@ async function getIndex() {
 }
 
 async function getBin(v) {
-  if (bins[v.version]) return bins[v.version];
+  if (bins[v.file]) return bins[v.file];
   const r = await fetch(BASE + 'firmware/' + v.file);
   if (!r.ok) throw new Error(v.file + ': ' + r.status);
   const b = new Uint8Array(await r.arrayBuffer());
   if (await sha256(b) !== v.sha256) throw new Error(v.file + ' is damaged (SHA-256 differs). Reload the page.');
-  return (bins[v.version] = b);
+  return (bins[v.file] = b);
 }
 
 // the HRL build the radio runs: by its name first, then by its checksum among all of them
@@ -50,6 +50,25 @@ async function running(have, idx) {
     if (await sumOf(v) === have.sum) return v;
   }
   return null;
+}
+
+// NRF radios: firmware/nrf.json lists each version's build per stock version (nrf = V0.27, nrfhw10 = V0.26, which
+// differ only in the PTT wiring). The radio's own checksum says both which version it runs and which of the two it is.
+async function nrfPlan(have) {
+  const r = await fetch(BASE + 'firmware/nrf.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Refused('the NRF builds could not be loaded (' + r.status + '). Try again later.');
+  const N = await r.json();
+  const hist = N.history || [{ version: N.version, files: N.files }];
+  for (const h of hist) {
+    for (const [k, f] of Object.entries(h.files)) {
+      const s = systemOf(await getBin(f));
+      if (s && sectorSum(s) === have.sum) {
+        log(`That is HRL Firmware ${h.version} for ${k === 'nrfhw10' ? 'NRF V0.26' : 'NRF V0.27'}.`);
+        return { latest: { version: N.version, ...N.files[k] }, cur: { version: h.version, ...f } };
+      }
+    }
+  }
+  throw new Refused("this NRF radio runs a build this page can't place, so it can't tell V0.27 from V0.26. Use New install (Flash it) once; updates work after that.");
 }
 
 async function update(kind) {
@@ -66,13 +85,20 @@ async function update(kind) {
     log(`The radio runs ${have.build}, battery ${have.batt} %.`);
     if (!/hrl/i.test(have.build || '')) throw new Refused("this radio isn't running HRL Firmware. Use Flash it above instead.");
     const idx = await getIndex();
-    const latest = idx.versions.find(v => v.version === idx.latest);
-    const image = await getBin(latest), sys = systemOf(image), head = headOf(sys);
-    if (head.kind !== have.kind) throw new Refused('this is an NRF radio: NRF builds are a test for now and update only from the New install page (Flash it).');
-    if (head.layout !== have.layout) throw new Refused('this radio needs one full flash first: use Flash it above.');
+    let latest = idx.versions.find(v => v.version === idx.latest);
+    let image = await getBin(latest), sys = systemOf(image), head = headOf(sys);
+    let cur;
     status('Finding which version it runs...');
-    const cur = await running(have, idx);
-    if (cur) log(`That is HRL Firmware ${cur.version}.`);
+    if (head.kind !== have.kind) {           // not an NRFB: try the NRF builds
+      ({ latest, cur } = await nrfPlan(have));
+      image = await getBin(latest); sys = systemOf(image); head = headOf(sys);
+      if (head.kind !== have.kind) throw new Refused("this radio isn't a kind HRL Firmware is made for.");
+    } else {
+      cur = await running(have, idx);
+      if (cur) log(`That is HRL Firmware ${cur.version}.`);
+    }
+    if (head.layout !== have.layout) throw new Refused('this radio needs one full flash first: use Flash it above.');
+    if (cur) { /* found */ }
     else log("It runs a build this page doesn't have: the whole system goes, which may not fit. Flash it above if this fails.");
     if (cur && !newer(latest.version, cur.version) && cur.version !== latest.version)
       log(`It is newer than ${latest.version}; it gets ${latest.version}.`);

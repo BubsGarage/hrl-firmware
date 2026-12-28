@@ -1,15 +1,43 @@
 {
-  "version": "1.5.10",
-  "date": "2026-12-27",
-  "notes": "First NRF build (test): the same as 1.5.10 for NRFB.",
+  "version": "1.5.11",
+  "date": "2026-12-28",
+  "notes": "NRF build: the same as 1.5.11 for NRFB. Confirmed working on an NRF radio.",
   "files": {
     "nrf": {
-      "file": "hrl-1.5.10-nrf.bin",
-      "sha256": "c672dd3d5086883e8e4618fb5394e70356994d4618e810bfb4a7cbf43b444243"
+      "file": "hrl-1.5.11-nrf.bin",
+      "sha256": "4fba7a70132813d6a16e35360289a1bbb6df857bb8666e4cf6e1a732f8c6c2b6"
     },
     "nrfhw10": {
-      "file": "hrl-1.5.10-nrf-hw1.0.bin",
-      "sha256": "218d42eaedb33bc4145b0a60ba353378b89f8c302304f5e29be0e5d71738b00d"
+      "file": "hrl-1.5.11-nrf-hw1.0.bin",
+      "sha256": "eca39b1f0b14c3d057e1ff9834a392fa55a57023443cbafd4d621fec9f18b615"
     }
-  }
+  },
+  "history": [
+    {
+      "version": "1.5.11",
+      "files": {
+        "nrf": {
+          "file": "hrl-1.5.11-nrf.bin",
+          "sha256": "4fba7a70132813d6a16e35360289a1bbb6df857bb8666e4cf6e1a732f8c6c2b6"
+        },
+        "nrfhw10": {
+          "file": "hrl-1.5.11-nrf-hw1.0.bin",
+          "sha256": "eca39b1f0b14c3d057e1ff9834a392fa55a57023443cbafd4d621fec9f18b615"
+        }
+      }
+    },
+    {
+      "version": "1.5.10",
+      "files": {
+        "nrf": {
+          "file": "hrl-1.5.10-nrf.bin",
+          "sha256": "c672dd3d5086883e8e4618fb5394e70356994d4618e810bfb4a7cbf43b444243"
+        },
+        "nrfhw10": {
+          "file": "hrl-1.5.10-nrf-hw1.0.bin",
+          "sha256": "218d42eaedb33bc4145b0a60ba353378b89f8c302304f5e29be0e5d71738b00d"
+        }
+      }
+    }
+  ]
 }
