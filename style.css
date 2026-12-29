@@ -62,3 +62,5 @@ nav.top a[aria-current="page"] { color: var(--hot); border-bottom: 3px solid var
 .card b { font-size: 20px; color: var(--hot); }
 .card .go { margin-top: auto; color: var(--hot); font-weight: 700; }
 .card:hover, .card:focus-visible { border-color: var(--hot); outline: none; }
+
+canvas.pic { display: block; width: 192px; height: 192px; image-rendering: pixelated; margin: .5rem 0; border-radius: 6px; background: #000; }

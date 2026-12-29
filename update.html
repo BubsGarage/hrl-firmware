@@ -66,6 +66,38 @@
   the cable in.</p>
 </section>
 
+<section id="logo">
+  <h2>Power-on logo</h2>
+  <p>The radio keeps a picture in its own memory and shows it at power-on, before the WABI screen. Out of the box
+  that's Baofeng's logo. Put the HRL logo there instead; it takes your theme's colors like the rest of the radio.</p>
+  <div class="step"><span class="n">1</span>
+    <div><b>Radio on, main screen, cable in</b>
+      <p>On a computer with Chrome or Edge. Close any app on the radio (PACKET holds the cable) and CHIRP.</p>
+    </div>
+  </div>
+  <div class="step"><span class="n">2</span>
+    <div><b>Press the button and pick the cable's port</b>
+      <canvas id="logo-preview" width="128" height="128" class="pic" aria-label="The HRL power-on logo"></canvas>
+      <div class="buttons">
+        <button id="b-logo-hrl">Put the HRL logo on</button>
+      </div>
+      <p class="small">The radio's own picture is read first and downloaded as <code>radio-power-on-picture.bin</code>.
+      Keep it: the picture belongs to the radio, so Baofeng's stock firmware would show the HRL logo too until you put
+      it back.</p>
+      <details class="own">
+        <summary>Save or put back the radio's own picture</summary>
+        <div class="buttons">
+          <button id="b-logo-save">Save the radio's picture</button>
+          <button id="b-logo-back">Put a saved picture back</button>
+          <input type="file" id="f-logo" accept=".bin" hidden>
+        </div>
+      </details>
+      <progress id="logo-progress" max="1" value="0"></progress>
+      <div id="logo-status" class="status"></div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <p><b>HRL Firmware</b> by Hamer Radio Labs, a Bub's Garage project.
     <a href="https://www.bubs-garage.com">bubs-garage.com</a> ·
@@ -81,5 +113,6 @@
 </main>
 <script type="module">fetch("firmware/latest.json",{cache:"no-cache"}).then(r=>r.json()).then(L=>{document.getElementById("ver-top").textContent=L.version}).catch(()=>{});</script>
 <script type="module" src="update.js"></script>
+<script type="module" src="logo.js"></script>
 </body>
 </html>
