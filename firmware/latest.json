@@ -1,7 +1,7 @@
 {
-  "version": "1.5.12",
-  "file": "hrl-1.5.12.bin",
-  "sha256": "74a728ba26d4a2290fa2a24b5795b6e7eba987aa11984670b87bfd12b088fe78",
+  "version": "1.5.16",
+  "file": "hrl-1.5.16.bin",
+  "sha256": "200c856b9da431d354bf4617fc435737c1838168cc8d107cf31ce82700766461",
   "date": "2026-12-28",
-  "notes": "The flashlight key's second press flashes SOS (... --- ...) instead of strobing. Press again for off."
+  "notes": "APRS FREQ and PACKET FREQ in SYSTEM: APRS follows your REGION by default (144.800 in Europe) or any listed frequency. The key lock no longer stops APRS and packet unless LOCK PTT is on. The screen shows the transmit frequency while you transmit."
 }

@@ -32,7 +32,9 @@ function refresh() {
 }
 
 // HRL: NRFB builds come from latest.json (written by release.sh); NRF test builds from nrf.json, one per stock version
-const NRF_KINDS = ['nrf', 'nrfhw10'];
+const NRF_KINDS = ['nrf', 'nrfhw10', 'nrf10'];
+// HRL: 'nrf10' is an NRF V0.27 radio on hardware V1.0: V0.27's stock file, the build with its two PTT buttons swapped
+const stockKind = k => k === 'nrf10' ? 'nrf' : k;
 async function getBin(name, sha) {
   const b = await fetch(BASE + 'firmware/' + name);
   if (!b.ok) throw new Error(name + ': ' + b.status);
@@ -87,7 +89,7 @@ async function outsideFiles(k) {
 
 $('b-flash').addEventListener('click', async () => {
   if ($('b-flash').disabled) return;
-  const k = kind();
+  const k = kind(), sk = stockKind(k);
   state.flashing = true; state.cancel = false; state.trace = [];
   $('log').textContent = ''; $('progress').value = 0;
   status('Preparing...');
@@ -99,20 +101,20 @@ $('b-flash').addEventListener('click', async () => {
     let img, checks;
     const own = $('f-ufw').files[0], stock = $('stock').checked;
     if (stock) {                             // Baofeng's own firmware, with MM9PDY's loader added (the patched base)
-      const o = await outsideFiles(k);
+      const o = await outsideFiles(sk);
       log("Adding the update loader to Baofeng's stock firmware...");
       img = await applyPatch(o.patch, o.stock);
       if (!ufwcheck(img).ok) throw new Error('the stock image failed its CRC check, so nothing was sent to the radio');
-      checks = (await checkImage(img, o.stock, k)).filter(c => c[0] !== 'Update mode');
+      checks = (await checkImage(img, o.stock, sk)).filter(c => c[0] !== 'Update mode');
     } else if (own) {                               // a .ufw of the user's own: the same checks, against itself for the stock bytes
       img = new Uint8Array(await own.arrayBuffer());
       log(`Using ${own.name} (${img.length} bytes).`);
       if (!ufwcheck(img).ok) throw new Error('that file fails its own CRC check, so nothing was sent to the radio');
-      checks = (await checkImage(img, img, k)).filter(c => c[0] !== 'Stock bytes' && c[0] !== 'Update mode');   // both compare it with itself here
+      checks = (await checkImage(img, img, sk)).filter(c => c[0] !== 'Stock bytes' && c[0] !== 'Update mode');   // both compare it with itself here
     } else {
-      const { stock, patch } = await outsideFiles(k);
+      const { stock, patch } = await outsideFiles(sk);
       log(`Putting HRL Firmware ${build(k).version} into it...`);
-      ({ img, checks } = await prepareImage(stock, patch, build(k).bin, k));
+      ({ img, checks } = await prepareImage(stock, patch, build(k).bin, sk));
     }
     for (const [what, ok, detail] of checks) log(`  ${ok ? 'OK ' : 'NO '} ${what}: ${detail}`);
     if (!checks.every(c => c[1])) throw new Error('a check failed, so nothing was sent to the radio');

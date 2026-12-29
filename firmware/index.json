@@ -1,5 +1,5 @@
 {
- "latest": "1.5.12",
+ "latest": "1.5.16",
  "versions": [
   {
    "version": "1.0",
@@ -195,6 +195,26 @@
    "version": "1.5.12",
    "file": "hrl-1.5.12.bin",
    "sha256": "74a728ba26d4a2290fa2a24b5795b6e7eba987aa11984670b87bfd12b088fe78"
+  },
+  {
+   "version": "1.5.13",
+   "file": "hrl-1.5.13.bin",
+   "sha256": "e027ccb7914344e23d641a8efdef71c79c9bd8876fc203bfb870d0145b94be7c"
+  },
+  {
+   "version": "1.5.14",
+   "file": "hrl-1.5.14.bin",
+   "sha256": "fa67365238531df2bf1436ffdd8b8a083f1e48065af2978d61fa97c88b53896c"
+  },
+  {
+   "version": "1.5.15",
+   "file": "hrl-1.5.15.bin",
+   "sha256": "2e5f4d3555ebd3fff75cac2d14157c911b0b0701f6cd58dd205721bbcb496bc7"
+  },
+  {
+   "version": "1.5.16",
+   "file": "hrl-1.5.16.bin",
+   "sha256": "200c856b9da431d354bf4617fc435737c1838168cc8d107cf31ce82700766461"
   }
  ]
 }

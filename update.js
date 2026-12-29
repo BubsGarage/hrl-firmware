@@ -63,7 +63,7 @@ async function nrfPlan(have) {
     for (const [k, f] of Object.entries(h.files)) {
       const s = systemOf(await getBin(f));
       if (s && sectorSum(s) === have.sum) {
-        log(`That is HRL Firmware ${h.version} for ${k === 'nrfhw10' ? 'NRF V0.26' : 'NRF V0.27'}.`);
+        log(`That is HRL Firmware ${h.version} for NRF${k === 'nrf' ? ' V0.27' : ' with its PTT buttons swapped (hardware V1.0)'}.`);
         return { latest: { version: N.version, ...N.files[k] }, cur: { version: h.version, ...f } };
       }
     }

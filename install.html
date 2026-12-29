@@ -65,12 +65,13 @@
         <label><input type="radio" name="kind" value="nrfb"> NRFB V0.04</label>
         <label><input type="radio" name="kind" value="nrf"> NRF V0.27</label>
         <label><input type="radio" name="kind" value="nrfhw10"> NRF V0.26</label>
+        <label><input type="radio" name="kind" value="nrf10"> NRF V0.27, hardware V1.0</label>
       </div>
       <div class="howto">
         <b>How to tell which one you have:</b>
         <ul>
           <li><b>Stock radio:</b> press <kbd>MENU</kbd>, open <b>Radio Info</b>, and look at the <b>Firmware</b> line:
-            <b>V0.05</b> or <b>V0.04</b> (an NRF radio: <b>V0.27</b> or <b>V0.26</b>). The boot screen also shows it for a moment as <b>VER:V0.05</b>.</li>
+            <b>V0.05</b> or <b>V0.04</b> (an NRF radio: <b>V0.27</b> or <b>V0.26</b>; its <b>Hardware</b> line says <b>V1.7</b> or <b>V1.0</b>, and a V0.27 radio on V1.0 has its own choice). The boot screen also shows it for a moment as <b>VER:V0.05</b>.</li>
           <li><b>Already running HRL or Open UV-5R Mini:</b> Radio Info is gone, so pick the version the radio had
             before you flashed it.</li>
           <li><b>Not sure?</b> On an NRFB, pick <b>V0.05</b>, which is what the radios ship with now. If it's the wrong one, the radio
@@ -106,7 +107,7 @@
   <div class="step"><span class="n">2</span>
     <div><b>Put the radio in update mode</b>
       <p>Plug the cable into the radio and the computer. Switch the radio off. Hold <kbd>PTT</kbd> and the <kbd>=</kbd> side key,
-      switch it on, and let go when it shows <b>UPDATE</b>. (Some NRF V0.26 radios have their two PTT buttons the other way round: if it doesn't show UPDATE, try the other PTT.)</p>
+      switch it on, and let go when it shows <b>UPDATE</b>. (Radios that show <b>Hardware: V1.0</b> in Radio Info, NRF or NRFB, have their two PTT buttons the other way round: there it's <kbd>PTT B</kbd> and <kbd>=</kbd>. If it doesn't show UPDATE, try the other PTT.)</p>
     </div>
   </div>
 
