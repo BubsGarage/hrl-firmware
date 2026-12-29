@@ -1,7 +1,7 @@
 {
-  "version": "1.5.18",
-  "file": "hrl-1.5.18.bin",
-  "sha256": "91261af0d5cd05aa10945fffb96c0f7c58ea4c269aa844699a9c9b3c76d50aef",
+  "version": "1.5.19",
+  "file": "hrl-1.5.19.bin",
+  "sha256": "c12dcb1e1b2f09b94bb09dd02a8518d9dc107c939967732e945e57b3e99a8a56",
   "date": "2026-12-28",
-  "notes": "PACKET and APRS always transmit on the frequency they hear: a repeater shift left on the VFO no longer gives HAM BANDS ONLY. Also: the HRL logo at power-on in your theme's colors, APRS FREQ and PACKET FREQ settings."
+  "notes": "Flashlight Morse: CW's new LIGHT mode flashes your message on the flashlight, with LIGHT REPEAT. PACE: put channels in P, A, C, E slots and step through them with one button."
 }
