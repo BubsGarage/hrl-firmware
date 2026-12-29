@@ -1,5 +1,5 @@
 {
- "latest": "1.5.16",
+ "latest": "1.5.17",
  "versions": [
   {
    "version": "1.0",
@@ -215,6 +215,11 @@
    "version": "1.5.16",
    "file": "hrl-1.5.16.bin",
    "sha256": "200c856b9da431d354bf4617fc435737c1838168cc8d107cf31ce82700766461"
+  },
+  {
+   "version": "1.5.17",
+   "file": "hrl-1.5.17.bin",
+   "sha256": "b697c839a8e1cb286290b63e5cbac8c1d40e3d63bfcf7b9a75d2712f0d0d33c5"
   }
  ]
 }

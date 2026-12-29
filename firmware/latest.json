@@ -1,7 +1,7 @@
 {
-  "version": "1.5.16",
-  "file": "hrl-1.5.16.bin",
-  "sha256": "200c856b9da431d354bf4617fc435737c1838168cc8d107cf31ce82700766461",
+  "version": "1.5.17",
+  "file": "hrl-1.5.17.bin",
+  "sha256": "b697c839a8e1cb286290b63e5cbac8c1d40e3d63bfcf7b9a75d2712f0d0d33c5",
   "date": "2026-12-28",
-  "notes": "APRS FREQ and PACKET FREQ in SYSTEM: APRS follows your REGION by default (144.800 in Europe) or any listed frequency. The key lock no longer stops APRS and packet unless LOCK PTT is on. The screen shows the transmit frequency while you transmit."
+  "notes": "The HRL logo at power-on, built in and in your theme's colors (MENU > SYSTEM > POWER-ON PIC). APRS FREQ and PACKET FREQ settings: APRS follows your REGION (144.800 in Europe). The key lock no longer stops APRS and packet unless LOCK PTT is on."
 }
