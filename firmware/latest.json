@@ -1,7 +1,7 @@
 {
-  "version": "1.5.17",
-  "file": "hrl-1.5.17.bin",
-  "sha256": "b697c839a8e1cb286290b63e5cbac8c1d40e3d63bfcf7b9a75d2712f0d0d33c5",
+  "version": "1.5.18",
+  "file": "hrl-1.5.18.bin",
+  "sha256": "91261af0d5cd05aa10945fffb96c0f7c58ea4c269aa844699a9c9b3c76d50aef",
   "date": "2026-12-28",
-  "notes": "The HRL logo at power-on, built in and in your theme's colors (MENU > SYSTEM > POWER-ON PIC). APRS FREQ and PACKET FREQ settings: APRS follows your REGION (144.800 in Europe). The key lock no longer stops APRS and packet unless LOCK PTT is on."
+  "notes": "PACKET and APRS always transmit on the frequency they hear: a repeater shift left on the VFO no longer gives HAM BANDS ONLY. Also: the HRL logo at power-on in your theme's colors, APRS FREQ and PACKET FREQ settings."
 }
