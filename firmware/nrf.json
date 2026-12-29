@@ -1,22 +1,39 @@
 {
-  "version": "1.5.19",
+  "version": "1.5.20",
   "date": "2026-12-28",
-  "notes": "NRF build: the same as 1.5.19 for NRFB.",
+  "notes": "NRF build: the same as 1.5.20 for NRFB.",
   "files": {
     "nrf": {
-      "file": "hrl-1.5.19-nrf.bin",
-      "sha256": "aabaefe9c5dc9c45826bac545f619a1bcf70fb34381494dfcbb7be402f80bce6"
+      "file": "hrl-1.5.20-nrf.bin",
+      "sha256": "d291d88159bd88f04dcc431e512cf31a427cbe1f679748b12fc710753165f3d5"
     },
     "nrfhw10": {
-      "file": "hrl-1.5.19-nrf-hw1.0.bin",
-      "sha256": "bb8143e7fa70534732ddf028b4757c1469e4e50bd9d614dc049fe198d17ffa08"
+      "file": "hrl-1.5.20-nrf-hw1.0.bin",
+      "sha256": "89c55ac25ae8c896c9e965baf67f31baa6f06e4c8afea149038df1dc948d01ea"
     },
     "nrf10": {
-      "file": "hrl-1.5.19-nrf-hw1.0.bin",
-      "sha256": "bb8143e7fa70534732ddf028b4757c1469e4e50bd9d614dc049fe198d17ffa08"
+      "file": "hrl-1.5.20-nrf-hw1.0.bin",
+      "sha256": "89c55ac25ae8c896c9e965baf67f31baa6f06e4c8afea149038df1dc948d01ea"
     }
   },
   "history": [
+    {
+      "version": "1.5.20",
+      "files": {
+        "nrf": {
+          "file": "hrl-1.5.20-nrf.bin",
+          "sha256": "d291d88159bd88f04dcc431e512cf31a427cbe1f679748b12fc710753165f3d5"
+        },
+        "nrfhw10": {
+          "file": "hrl-1.5.20-nrf-hw1.0.bin",
+          "sha256": "89c55ac25ae8c896c9e965baf67f31baa6f06e4c8afea149038df1dc948d01ea"
+        },
+        "nrf10": {
+          "file": "hrl-1.5.20-nrf-hw1.0.bin",
+          "sha256": "89c55ac25ae8c896c9e965baf67f31baa6f06e4c8afea149038df1dc948d01ea"
+        }
+      }
+    },
     {
       "version": "1.5.19",
       "files": {

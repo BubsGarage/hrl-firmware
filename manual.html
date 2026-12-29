@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WABI Manual · Hamer Radio Labs</title>
+<meta name="description" content="The complete manual for WABI, Hamer Radio Labs' custom firmware for Baofeng UV-5 Mini radios: installing, keys, menus, CW, packet and APRS, PACE, Bluetooth and more.">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000; --panel: #0c0c0c; --panel2: #121212; --ink: #e8e4da; --dim: #a8a296; --frame: #3a3a3a;
+  --red: #e8452c; --orange: #f28c28; --yellow: #f5c518; --hot: #ffaf00; --good: #5fd75f; --bad: #ff5f5f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+main { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+a { color: var(--hot); }
+header { padding: 26px 0 10px; }
+.sitenav { padding-top: 18px; font-size: 15px; }
+.sitenav a { margin-right: 16px; text-decoration: none; }
+.sitenav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--hot); }
+.kicker { color: var(--red); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+h1 { font-size: 46px; line-height: 1.05; margin: 10px 0 6px; color: var(--hot); letter-spacing: .02em; }
+h1 small { display: block; font-size: 18px; color: var(--ink); letter-spacing: 0; margin-top: 8px; font-weight: 400; }
+h2 { font-size: 24px; color: var(--hot); margin: 56px 0 14px; border-bottom: 2px solid var(--frame); padding-bottom: 8px; }
+h2 .num { color: var(--red); margin-right: 10px; }
+h3 { font-size: 18px; color: var(--orange); margin: 30px 0 8px; }
+h4 { font-size: 16px; color: var(--yellow); margin: 20px 0 6px; }
+p, li { max-width: 76ch; }
+kbd { border: 1px solid var(--frame); border-bottom-width: 3px; padding: 0 6px; border-radius: 3px; background: #151515; white-space: nowrap; font-family: inherit; font-size: .95em; }
+code { background: #151515; padding: 0 4px; }
+b.ui { color: var(--hot); font-weight: 700; }
+.lead { font-size: 17px; }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; background: var(--hot); color: #000; font-weight: 800; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--hot); border: 2px solid var(--hot); }
+.toc { border: 2px solid var(--frame); background: var(--panel); padding: 14px 20px; margin: 24px 0; }
+.toc ol { columns: 2 260px; column-gap: 30px; margin: 6px 0; padding-left: 1.4em; }
+.toc li { margin: 3px 0; break-inside: avoid; }
+.note, .tip, .warn { padding: 10px 14px; margin: 14px 0; background: var(--panel2); }
+.note { border-left: 4px solid var(--orange); }
+.tip { border-left: 4px solid var(--good); }
+.warn { border-left: 4px solid var(--bad); }
+.note b:first-child, .tip b:first-child, .warn b:first-child { color: var(--hot); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #262626; }
+th { color: var(--hot); background: #111; border-bottom: 2px solid var(--frame); }
+td:first-child { white-space: nowrap; color: var(--yellow); }
+td.n { color: var(--dim); width: 3.2em; }
+td.n + td { white-space: nowrap; color: var(--yellow); }
+.fig { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; margin: 18px 0 22px; }
+.fig.right { grid-template-columns: 1fr 240px; }
+.fig.right .shot { order: 2; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; max-width: 256px; image-rendering: pixelated; border: 6px solid #1d1d1d; border-radius: 10px; box-shadow: 0 0 0 1px #333; background: #000; }
+.shot figcaption { font-size: 13px; color: var(--dim); margin-top: 6px; text-align: center; max-width: 256px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin: 16px 0; }
+.gallery .shot img { max-width: 100%; }
+ol.steps { padding-left: 1.4em; }
+ol.steps li { margin-bottom: 8px; }
+.cols { columns: 2 300px; column-gap: 32px; padding-left: 1.2em; }
+.cols li { break-inside: avoid; margin-bottom: 5px; }
+footer { margin-top: 70px; padding-top: 18px; border-top: 2px solid var(--frame); font-size: 14px; color: var(--dim); }
+.top { font-size: 13px; float: right; margin-top: 4px; text-decoration: none; }
+@media (max-width: 640px) {
+  h1 { font-size: 36px; }
+  .fig, .fig.right { grid-template-columns: 1fr; }
+  .fig.right .shot { order: 0; }
+  td:first-child { white-space: normal; }
+  table { font-size: 14px; }
+}
+/* Printing and the PDF: dark text on white, the radio pictures stay as they are */
+@media print {
+  @page { size: Letter; margin: 16mm 14mm 16mm 14mm; }
+  :root { color-scheme: light; --bg: #fff; --panel: #f6f4ef; --panel2: #f6f4ef; --ink: #161616; --dim: #555; --frame: #c9c4b8; --hot: #b35f00; --orange: #b85a00; --yellow: #7a5a00; --red: #b3261e; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  main { max-width: none; padding: 0; }
+  header { padding-top: 0; }
+  h1 { font-size: 34pt; }
+  h2 { font-size: 16pt; break-after: avoid; page-break-after: avoid; margin-top: 26pt; }
+  h2.newpage { break-before: page; page-break-before: always; margin-top: 0; }
+  h3, h4 { break-after: avoid; page-break-after: avoid; }
+  table, .fig, .shot, .note, .tip, .warn, tr { break-inside: avoid; page-break-inside: avoid; }
+  th { background: #efebe2; }
+  td:first-child { color: #6b4c00; }
+  td.n { color: #777; }
+  td.n + td { color: #6b4c00; }
+  kbd, code { background: #efebe2; border-color: #b9b3a6; }
+  a { color: inherit; text-decoration: none; }
+  .dl, .top, .noprint { display: none !important; }
+  .toc { background: #fff; }
+  .shot img { border-color: #222; box-shadow: none; }
+  .fig { grid-template-columns: 52mm 1fr; }
+  .fig.right { grid-template-columns: 1fr 52mm; }
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="sitenav noprint"><a href="index.html">Home</a> <a href="install.html">New install</a> <a href="update.html">Update</a> <a href="manual.html" aria-current="page">Manual</a></nav>
+
+<header>
+  <div class="kicker">Hamer Radio Labs · Radio firmware</div>
+  <h1>WABI Manual<small>Way Above Baofeng's Intent: custom firmware for Baofeng's UV-5 Mini radios</small></h1>
+  <p class="lead">Everything WABI does and how to use it: installing and updating, the keys and screens, every menu
+  setting, CW, packet and APRS, PACE, Bluetooth and more.</p>
+  <div class="dl noprint">
+    <a class="btn" href="WABI-Manual.pdf" download>Download the PDF</a>
+    <a class="btn ghost" href="install.html">Flash your radio</a>
+    <a class="btn ghost" href="update.html">Update your radio</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#about">What WABI is</a></li>
+    <li><a href="#install">Installing and updating</a></li>
+    <li><a href="#keys">The keys</a></li>
+    <li><a href="#fkeys">F (#) shortcuts</a></li>
+    <li><a href="#main">The main screen</a></li>
+    <li><a href="#menu">The menu</a></li>
+    <li><a href="#channel">CHANNEL settings</a></li>
+    <li><a href="#memory">Channels and memory</a></li>
+    <li><a href="#pace">PACE</a></li>
+    <li><a href="#scan">SCAN and dual watch</a></li>
+    <li><a href="#transmit">TRANSMIT and TX LOCK</a></li>
+    <li><a href="#fm">FM RADIO</a></li>
+    <li><a href="#weather">WEATHER</a></li>
+    <li><a href="#cw">CW</a></li>
+    <li><a href="#packet">PACKET and APRS</a></li>
+    <li><a href="#scope">BAND SCOPE</a></li>
+    <li><a href="#finder">SIGNAL FIND (frequency copy)</a></li>
+    <li><a href="#themes">THEMES and night mode</a></li>
+    <li><a href="#bluetooth">Bluetooth</a></li>
+    <li><a href="#system">SYSTEM settings</a></li>
+    <li><a href="#buttonmap">BUTTON MAP</a></li>
+    <li><a href="#power">Battery and power</a></li>
+    <li><a href="#typing">Typing text</a></li>
+    <li><a href="#chirp">CHIRP and the computer</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#credits">Credits and licence</a></li>
+  </ol>
+</nav>
+
+<!-- ======================================================================================= -->
+<h2 id="about"><span class="num">01</span>What WABI is</h2>
+<div class="fig right">
+  <figure class="shot"><img src="img/manual/logo.png" alt="The HRL power-on logo" width="256" height="256"><figcaption>The power-on logo, in your theme's colors</figcaption></figure>
+  <div>
+    <p>WABI is free, open firmware from Hamer Radio Labs (HRL), the radio side of Bub's Garage, for Baofeng's UV-5 Mini
+    radios: the UV-5R Mini, the GMRS UV-5G Mini and the others built on the same insides. It replaces the radio's
+    firmware and keeps your channels.</p>
+    <p>What you get:</p>
+    <ul class="cols">
+      <li>Ham bands open, even on GMRS-locked radios (you choose with TX LOCK)</li>
+      <li>A packet and APRS TNC built in, for PocketPacket over Bluetooth</li>
+      <li>CW: typed Morse, a receive decoder, and flashlight Morse</li>
+      <li>NOAA and Canada weather, FM broadcast radio with RDS</li>
+      <li>BAND SCOPE, SIGNAL FIND (frequency copy) and tone scan</li>
+      <li>PACE channel plans on one button</li>
+      <li>Dual watch, scanning, zones, 999 channels</li>
+      <li>15 color themes, night mode, the HRL power-on logo</li>
+      <li>Updates over the cable or Bluetooth that keep your settings</li>
+      <li>SSB and AM receive, the transmit frequency shown while you transmit</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Which radios</h3>
+<p>WABI runs on the UV-5 Mini family. To check yours, switch it off, hold <kbd>8</kbd> and switch it on: for a second
+the screen shows <b>5RMINI NRFB</b> or <b>5RMINI NRF</b>. Both kinds work. The stock firmware version is under MENU ›
+Radio Info on a stock radio (NRFB: V0.05 or V0.04; NRF: V0.27 or V0.26).</p>
+<div class="warn"><b>Not for the UV-5RM / UV-5RM Plus.</b> Despite the similar name, that's the full-size 10 W radio
+with different insides. WABI won't run on it.</div>
+<div class="warn"><b>Your licence, your responsibility.</b> Only transmit where your licence allows. Out of the box
+WABI transmits on the ham bands and the GMRS channels (US). Change that under MENU › TRANSMIT › TX LOCK.</div>
+
+<!-- ======================================================================================= -->
+<h2 id="install" class="newpage"><span class="num">02</span>Installing and updating</h2>
+<p>Everything is done from the browser at <a href="https://bubsgarage.github.io/hrl-firmware/">bubsgarage.github.io/hrl-firmware</a>.
+Nothing to install on your computer.</p>
+
+<h3>What you need</h3>
+<ul>
+  <li>A computer with <b>Chrome or Edge</b> (Windows, Mac, Linux or ChromeOS). Phones, Safari and Firefox can't flash.</li>
+  <li>The radio's <b>K1 programming cable</b>.</li>
+  <li>A charged radio. Close CHIRP and anything else that has the cable open.</li>
+</ul>
+
+<h3>New install (from Baofeng's firmware)</h3>
+<ol class="steps">
+  <li>Open <b class="ui">New install</b> on the flasher site and pick your radio's stock version (NRFB V0.05, NRFB V0.04,
+  NRF V0.27, NRF V0.26, or NRF V0.27 hardware V1.0). Not sure on an NRFB? Pick V0.05: a wrong pick is refused before
+  anything is written, so you just try the other.</li>
+  <li>Push the cable plug <b>all the way</b> into the radio. The Mini's jack is tight: take any case off and push until
+  it clicks and sits flush.</li>
+  <li>Switch the radio off. Hold <kbd>PTT</kbd> and the <kbd>=</kbd> side key, switch it on, and let go when it shows
+  <b>UPDATE</b>. On radios whose Radio Info says <b>Hardware: V1.0</b> the PTT buttons are swapped: use
+  <kbd>PTT B</kbd> and <kbd>=</kbd>.</li>
+  <li>Tick the boxes, press <b class="ui">Flash</b> and pick the cable's port (often USB Serial, CH340, CP2102 or FTDI).</li>
+  <li>Wait until the page says it's done and the radio restarts into WABI.</li>
+</ol>
+<div class="note"><b>If it stops part-way:</b> leave the cable in, switch the radio off, then on with no keys held (the
+screen stays black: that's the loader waiting), and press Flash again with the same choices. It picks up where it
+stopped. A black screen is not a broken radio.</div>
+<p>The page can also put <b>Baofeng's stock firmware</b> back (under <i>Advanced</i> on the New install page). Your
+browser downloads Baofeng's own file and checks it.</p>
+
+<h3>Updating (radio already on WABI)</h3>
+<p>Use the <b class="ui">Update</b> page, not New install. It only sends what changed, keeps every setting, and the
+radio keeps running its old firmware until the whole update has arrived and checked out.</p>
+<ol class="steps">
+  <li>Switch the radio on normally (no keys held), charged to 30% or more.</li>
+  <li><b>Cable:</b> plug in, press <b class="ui">Update over the cable</b>, pick the port.<br>
+      <b>Bluetooth (Android phone, Chrome):</b> on the radio set MENU › BLUETOOTH › BLUETOOTH to ON. The first time,
+      pair the phone when the radio shows its code. Then press <b class="ui">Update over Bluetooth</b> and pick the radio.</li>
+  <li>When the radio shows <b>UPDATE AVAILABLE</b>, press <kbd>MENU</kbd>. Leave it on until it restarts by itself.</li>
+</ol>
+<p class="tip"><b>Prefer a terminal?</b> Every release on GitHub has a zip with <code>hrl-install.py</code>. Unzip it
+and run <code>python3 hrl-install.py</code> with the radio on and the cable in.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="keys" class="newpage"><span class="num">03</span>The keys</h2>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>MENU</kbd></td><td>Opens the menu. In the menu: open / change / confirm. In frequency entry: accept.</td></tr>
+  <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Step the frequency or channel; move in menus.</td></tr>
+  <tr><td><kbd>EXIT</kbd></td><td>Cancel, go back, leave the menu or an app.</td></tr>
+  <tr><td><kbd>A/B</kbd></td><td>Switch between side A and side B.</td></tr>
+  <tr><td><kbd>V/M</kbd></td><td>Switch the selected side between VFO (frequency) and channel (memory) mode.</td></tr>
+  <tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Type a frequency: six digits, MHz then kHz (<kbd>1</kbd><kbd>4</kbd><kbd>6</kbd><kbd>5</kbd><kbd>2</kbd><kbd>0</kbd> = 146.520). Or use <kbd>*</kbd> as the decimal point and finish with MENU (<kbd>4</kbd><kbd>4</kbd><kbd>6</kbd><kbd>*</kbd><kbd>0</kbd><kbd>0</kbd><kbd>6</kbd><kbd>2</kbd><kbd>5</kbd> MENU = 446.00625). In channel mode, three digits pick a channel. Held for half a second: the F shortcut of that digit (see the next section).</td></tr>
+  <tr><td><kbd>*</kbd></td><td>Wide / narrow bandwidth. <b>Held 1 s: key lock</b> (hold again to unlock).</td></tr>
+  <tr><td><kbd>#</kbd></td><td><b>F</b>, the function key: tap it and a yellow F shows at the top left; the next key does its F job. <b>Held: scan.</b></td></tr>
+  <tr><td><kbd>PTT</kbd> (A)</td><td>Transmit on side A, whichever side is selected.</td></tr>
+  <tr><td><kbd>PTT B</kbd></td><td>Transmit on side B. (On Hardware V1.0 radios the two PTT buttons are the other way round.)</td></tr>
+  <tr><td><kbd>=</kbd> (side key)</td><td>Your choice of action for a press, a double press and a hold (MENU › SYSTEM › BUTTON MAP). Out of the box: <b>press = WEATHER, double = NIGHT MODE, hold = CW</b>. Held while transmitting: sends a 1750 Hz tone burst for repeaters that need it.</td></tr>
+  <tr><td>Flashlight key</td><td>Off → on → SOS (flashes ... --- ...). <b>Held: the key help page</b> for whatever screen you're on, on every screen and in every app.</td></tr>
+  <tr><td>Volume knob</td><td>Power on/off. The volume itself is MENU › SYSTEM › VOLUME.</td></tr>
+</table>
+<p class="tip"><b>Lost?</b> Hold the flashlight key on any screen to see what every key does there. EXIT leaves the help.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="fkeys"><span class="num">04</span>F (#) shortcuts</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/fkey.png" alt="The yellow F in the top bar after # is tapped" width="256" height="256"><figcaption>Tap # : the yellow F means the next key does its F job</figcaption></figure>
+  <div>
+    <p>On the main screen, tap <kbd>#</kbd> and then the key. Or hold the digit for half a second (except 7, which
+    is F then 7 only, so a slow 7 can't switch VOX by accident). F goes off after the next key. While you're typing
+    text, <kbd>#</kbd> switches letters / numbers instead.</p>
+  </div>
+</div>
+<table>
+  <tr><th>Keys</th><th>What it does</th></tr>
+  <tr><td><kbd>#</kbd> then <kbd>1</kbd></td><td>Next tuning STEP (shown on the bottom line).</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>2</kbd></td><td>A/B: switch sides.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>3</kbd></td><td>VFO / channel mode.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>4</kbd></td><td>Opens <a href="#finder">SIGNAL FIND</a> (frequency copy).</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>5</kbd></td><td>Opens <a href="#scope">BAND SCOPE</a>.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>6</kbd></td><td>Transmit power: LOW / HIGH (shown on the bottom line).</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>7</kbd></td><td>VOX on / off.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>8</kbd></td><td>WATCH MODE: single VFO / single watch / dual watch.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>9</kbd></td><td>MONITOR on / off (squelch open).</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>0</kbd></td><td>Opens <a href="#fm">FM RADIO</a>.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>*</kbd></td><td>TONE SCAN: finds the CTCSS / DCS tone a signal is using (VFO mode).</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>UP</kbd> / <kbd>DOWN</kbd></td><td>Squelch up / down for the selected side. (In an app: the app's <kbd>#</kbd> / <kbd>*</kbd>, e.g. FM volume.)</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>A/B</kbd></td><td>REVERSE: listen on a repeater's input and transmit on its output. Again: back.</td></tr>
+  <tr><td><kbd>#</kbd> then <kbd>V/M</kbd></td><td>Copy the channel into the VFO, to tune or change it.</td></tr>
+  <tr><td><kbd>#</kbd> held</td><td>Start a scan.</td></tr>
+</table>
+
+<!-- ======================================================================================= -->
+<h2 id="main" class="newpage"><span class="num">05</span>The main screen</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/main.png" alt="The main screen with side A and side B" width="256" height="256"><figcaption>Two sides, A on top and B below</figcaption></figure>
+  <div>
+    <p>The radio has two sides, <b>A</b> and <b>B</b>, each with its own frequency or channel. The selected side is
+    bright. Each side shows its badge, label (VFO, or the channel number and name), frequency, signal meter and tags:
+    FM/AM/SSB, W/N bandwidth, power (L/M/H), shift, and CTCSS/DCS tones.</p>
+    <p>The <b>top bar</b> shows volume, squelch, DW (dual watch), scan, F, lamp, the warning triangle and the battery.</p>
+    <p>The <b>bottom line</b> shows notes ("SAVED", "POWER HIGH", ...), DTMF heard, a receive / transmit timer, and the
+    mic meter while you transmit.</p>
+  </div>
+</div>
+<ul>
+  <li><b>Heard ago:</b> a side that's quiet shows how long since it last heard something: <code>42S</code> in yellow up
+  to a minute, then grey <code>5M</code>, <code>2H</code>.</li>
+  <li><b>Transmit frequency:</b> while you hold PTT, the side shows the frequency actually going out. With a
+  −0.600 repeater shift on 146.940 it reads 146.340 while you talk.</li>
+  <li><b>Broadcast FM in the VFO:</b> tune a side into 87.5–108 MHz and it plays the FM station directly (WFM, with the
+  RDS station name). Receive only.</li>
+  <li><b>Airband</b> (108–136 MHz) is AM automatically. MODULATION can also be set to SSB for listening to sideband.</li>
+  <li><b>Coverage:</b> receive 18–660 and 840–1300 MHz (above 660 MHz only strong signals). Transmit only where TX LOCK
+  allows, and never on AM or airband.</li>
+  <li>A <b>red warning triangle</b> means the radio's calibration or memory chip wasn't read: see <a href="#trouble">Troubleshooting</a>.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="menu"><span class="num">06</span>The menu</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/menu.png" alt="The main menu" width="256" height="256"><figcaption>MENU: sections and apps on one page</figcaption></figure>
+  <div>
+    <p>Press <kbd>MENU</kbd>. The first page holds the settings sections and the apps:</p>
+    <p><b>CHANNEL · SCAN · TRANSMIT · FM RADIO · WEATHER · CW · PACKET · APRS · BAND SCOPE · SIGNAL FIND · BLUETOOTH ·
+    THEMES · SYSTEM · ABOUT</b></p>
+    <p>UP/DOWN to move, MENU to open, EXIT to go back. Settings are numbered straight through the sections
+    (CHANNEL 1–15, SCAN 16–26, TRANSMIT 27–40, BLUETOOTH 41, SYSTEM 42–72). <b>Type a number on any menu page</b> to
+    jump to that setting: two digits, or one digit and MENU.</p>
+    <p>On a setting, MENU opens it: UP/DOWN change it, MENU keeps it, EXIT cancels. The menu closes by itself after
+    MENU EXIT (SYSTEM).</p>
+  </div>
+</div>
+<p><b>ABOUT</b> shows the firmware version and the radio kind. In ABOUT, <kbd>1</kbd> opens SYSTEM INFO.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="channel" class="newpage"><span class="num">07</span>CHANNEL settings</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/channel.png" alt="The CHANNEL section" width="256" height="256"><figcaption>MENU › CHANNEL</figcaption></figure>
+  <div><p>These apply to the selected side: its VFO, or the channel it's on.</p></div>
+</div>
+<table>
+  <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="n">01</td><td>FREQUENCY</td><td>The side's frequency: UP/DOWN steps, or type six digits.</td></tr>
+  <tr><td class="n">02</td><td>CH NAME</td><td>Name the channel you're on (<a href="#typing">typing</a>); MENU saves it.</td></tr>
+  <tr><td class="n">03</td><td>RX TONE</td><td>CTCSS or DCS tone needed to open the squelch (OFF = carrier squelch).</td></tr>
+  <tr><td class="n">04</td><td>TX TONE</td><td>CTCSS or DCS tone sent while transmitting (repeater access tone).</td></tr>
+  <tr><td class="n">05</td><td>SHIFT</td><td>Repeater shift: OFF, + or −.</td></tr>
+  <tr><td class="n">06</td><td>OFFSET</td><td>How far the transmit frequency moves with SHIFT on (0.600 MHz is usual on 2 m, 5 MHz on 70 cm).</td></tr>
+  <tr><td class="n">07</td><td>TX POWER</td><td>LOW, MID or HIGH.</td></tr>
+  <tr><td class="n">08</td><td>BANDWIDTH</td><td>WIDE or NARROW (BROADCAST in the FM broadcast band).</td></tr>
+  <tr><td class="n">09</td><td>MODULATION</td><td>AUTO (AM on airband, FM elsewhere), FM, AM or SSB (receive).</td></tr>
+  <tr><td class="n">10</td><td>STEP</td><td>Tuning step for UP/DOWN.</td></tr>
+  <tr><td class="n">11</td><td>SQUELCH</td><td>0–9 for this side. 0 = always open.</td></tr>
+  <tr><td class="n">12</td><td>SCAN ADD</td><td>Whether this channel is included in a channel scan.</td></tr>
+  <tr><td class="n">13</td><td>PACE SLOT</td><td>Put this channel in your <a href="#pace">PACE</a> plan: P, A, C, E, or – (none). Channels only.</td></tr>
+  <tr><td class="n">14</td><td>SAVE CH</td><td>Save the VFO's settings as a channel: pick a slot (NEW = the next free one, or type its number) and press MENU.</td></tr>
+  <tr><td class="n">15</td><td>DEL CH</td><td>Delete the channel you're on (asks SURE?).</td></tr>
+</table>
+
+<!-- ======================================================================================= -->
+<h2 id="memory"><span class="num">08</span>Channels and memory</h2>
+<ul>
+  <li>The radio holds <b>999 channels</b>, the same memory Baofeng's firmware uses, so your existing channels stay.</li>
+  <li><kbd>V/M</kbd> switches a side to channel mode. UP/DOWN go through the filled channels; three digits jump to one.</li>
+  <li><b>Save a channel:</b> set up the VFO (frequency, tones, shift, power), then CHANNEL › SAVE CH.</li>
+  <li><b>Edit a channel:</b> <kbd>#</kbd> then <kbd>V/M</kbd> copies it into the VFO; change it and SAVE CH over the same number.</li>
+  <li><b>Display:</b> SYSTEM › SHOW A AS / SHOW B AS picks NAME, FREQ or NUMBER as the big text for each side.</li>
+  <li><b>Zones:</b> SCAN › ZONE steps through the zones set up from the computer; ALL shows every channel.</li>
+  <li>CHIRP's UV-5R Mini driver reads and writes the channels over the cable (see <a href="#chirp">CHIRP</a>).</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="pace" class="newpage"><span class="num">09</span>PACE</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/pace.png" alt="A PACE channel with P before its label" width="256" height="256"><figcaption>The slot letter leads a PACE channel's label</figcaption></figure>
+  <div>
+    <p>PACE is a communications plan: <b>P</b>rimary, <b>A</b>lternate, <b>C</b>ontingency, <b>E</b>mergency. WABI
+    gives you four slots, each holding one channel, and a button that steps through them, so you can fall back
+    from one to the next without hunting through the channel list.</p>
+    <ol class="steps">
+      <li>Go to a channel (channel mode), then MENU › CHANNEL › <b>PACE SLOT</b> and pick P, A, C or E. Repeat for each
+      channel. A channel can be in one slot; "–" takes it out.</li>
+      <li>MENU › SYSTEM › BUTTON MAP: set a key to <b>PACE NEXT</b> (for example <kbd>=</kbd> press) and, if you like,
+      one to <b>PACE TO P</b> (for example <kbd>=</kbd> hold).</li>
+      <li>Press it: the selected side goes P → A → C → E → P. Empty slots are skipped. The bottom line names the tier
+      ("ALTERNATE 2"); EMERGENCY shows in red with a higher beep.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="scan"><span class="num">10</span>SCAN and dual watch</h2>
+<table>
+  <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="n">16</td><td>A/B</td><td>The selected side.</td></tr>
+  <tr><td class="n">17</td><td>MEMORY</td><td>VFO or channel mode for the selected side.</td></tr>
+  <tr><td class="n">18</td><td>WATCH MODE</td><td><b>SINGLE VFO</b>: only the active side shown. <b>SINGLE WATCH</b>: both shown, the active one heard. <b>DUAL WATCH</b>: both shown and heard: while the active side is quiet the radio checks the other, and that side turns green when it opens.</td></tr>
+  <tr><td class="n">19</td><td>SCAN</td><td>Start scanning: the VFO over its range, or (channel mode) the channels with SCAN ADD on.</td></tr>
+  <tr><td class="n">20</td><td>SCAN MODE</td><td>What a scan does on a signal. TIME: moves on after 5 s. CARRIER: moves on 2 s after the signal goes. SEARCH: stops.</td></tr>
+  <tr><td class="n">21</td><td>SCAN FROM</td><td>Bottom of the VFO scan range (MHz).</td></tr>
+  <tr><td class="n">22</td><td>SCAN TO</td><td>Top of the VFO scan range (MHz).</td></tr>
+  <tr><td class="n">23</td><td>TONE SCAN</td><td>Finds the CTCSS / DCS tone of a signal you're hearing.</td></tr>
+  <tr><td class="n">24</td><td>TSCAN SAVE</td><td>Where a found tone goes: RX+TX, RX or TX.</td></tr>
+  <tr><td class="n">25</td><td>ZONE</td><td>The channel zone to use (ALL = every channel).</td></tr>
+  <tr><td class="n">26</td><td>SKIP TIME</td><td>How long a skipped frequency stays skipped: SESSION, 5, 10 or 15 min.</td></tr>
+</table>
+<h4>While scanning</h4>
+<ul>
+  <li>EXIT stops and goes back where it started; any other key stops on what it found; UP/DOWN turn it round.</li>
+  <li>Stopped on a signal: <kbd>0</kbd> skips it for SKIP TIME; <kbd>1</kbd> clears all skips.</li>
+  <li><kbd>#</kbd> held starts a scan from the main screen.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="transmit" class="newpage"><span class="num">11</span>TRANSMIT and TX LOCK</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/transmit.png" alt="The TRANSMIT section showing TX LOCK" width="256" height="256"><figcaption>MENU › TRANSMIT › TX LOCK</figcaption></figure>
+  <div>
+    <p><b>TX LOCK</b> decides where the radio may transmit:</p>
+    <ul>
+      <li><b>LOCKED</b>: nowhere (receive only)</li>
+      <li><b>HAM</b>: the amateur bands of your region</li>
+      <li><b>GMRS</b>: the GMRS channels (PMR446 in EU/UK, UHF CB in AU)</li>
+      <li><b>HAM+GMRS</b>: both (the default)</li>
+      <li><b>UNLOCKED</b>: everywhere the radio can (never AM or airband)</li>
+    </ul>
+    <p><b>REGION</b> (US, EU/UK, AU, ITU) sets which bands those mean, and the APRS frequency.</p>
+  </div>
+</div>
+<table>
+  <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="n">27</td><td>TX TIMEOUT</td><td>Longest transmission. The last 10 s show "TX ENDS IN 9S" and the red LED blinks.</td></tr>
+  <tr><td class="n">28</td><td>BUSY LOCK</td><td>Won't transmit on a busy frequency (VFO mode).</td></tr>
+  <tr><td class="n">29</td><td>ROGER</td><td>A roger beep at the end of each transmission.</td></tr>
+  <tr><td class="n">30</td><td>TAIL ELIM</td><td>Squelch tail elimination.</td></tr>
+  <tr><td class="n">31</td><td>RPT TAIL</td><td>Repeater tail time.</td></tr>
+  <tr><td class="n">32</td><td>PTT ID</td><td>Send the DTMF ID: OFF, BOT (start), EOT (end), BOTH.</td></tr>
+  <tr><td class="n">33</td><td>SIDETONE</td><td>Hear DTMF you send: OFF, KEYS, ID, BOTH.</td></tr>
+  <tr><td class="n">34</td><td>VOX</td><td>Voice-operated transmit on / off.</td></tr>
+  <tr><td class="n">35</td><td>VOX LEVEL</td><td>How loud you must speak for VOX.</td></tr>
+  <tr><td class="n">36</td><td>VOX DELAY</td><td>How long VOX keeps transmitting after you stop.</td></tr>
+  <tr><td class="n">37</td><td>DTMF HOLD</td><td>How long DTMF heard stays on screen.</td></tr>
+  <tr><td class="n">38</td><td>MIC METER</td><td>The mic level bar on the bottom line while you transmit.</td></tr>
+  <tr><td class="n">39</td><td>TX LOCK</td><td>Where it may transmit (above).</td></tr>
+  <tr><td class="n">40</td><td>REGION</td><td>US, EU/UK, AU or ITU.</td></tr>
+</table>
+<p>Transmit power and calibration come from the radio's own factory calibration. No calibration means no transmit,
+and you'll see the warning triangle.</p>
+<p>Messages you may see when PTT is refused: <b>TX LOCKED</b> (outside TX LOCK), <b>HAM BANDS ONLY</b> (an app is
+outside the ham bands), <b>BATTERY LOW</b>, <b>CARRIER ONLY HERE</b> (CW tone in the CW-only segment).</p>
+
+<!-- ======================================================================================= -->
+<h2 id="fm"><span class="num">12</span>FM RADIO</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/fm.png" alt="FM RADIO" width="256" height="256"><figcaption>FM RADIO (also <kbd>#</kbd> then <kbd>0</kbd>)</figcaption></figure>
+  <table>
+    <tr><th>Key</th><th>What it does</th></tr>
+    <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Tune 100 kHz</td></tr>
+    <tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Type a station (e.g. 1 0 0 7)</td></tr>
+    <tr><td><kbd>=</kbd></td><td>Seek on / off</td></tr>
+    <tr><td><kbd>*</kbd> / <kbd>#</kbd>+<kbd>DOWN</kbd></td><td>Volume down</td></tr>
+    <tr><td><kbd>#</kbd>+<kbd>UP</kbd></td><td>Volume up</td></tr>
+    <tr><td><kbd>A/B</kbd></td><td>Next RDS page</td></tr>
+    <tr><td><kbd>EXIT</kbd></td><td>Leave</td></tr>
+  </table>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="weather"><span class="num">13</span>WEATHER</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/weather.png" alt="WEATHER" width="256" height="256"><figcaption>WEATHER, receive only</figcaption></figure>
+  <div>
+    <p>NOAA (US) and Canadian weather radio, channels WX1–WX7. Out of the box one press of <kbd>=</kbd> opens it.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>1</kbd>–<kbd>7</kbd></td><td>Pick a channel</td></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Next channel</td></tr>
+      <tr><td><kbd>*</kbd></td><td>Find the strongest</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Leave</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="cw" class="newpage"><span class="num">14</span>CW</h2>
+<div class="gallery">
+  <figure class="shot"><img src="img/manual/cw.png" alt="The CW app in TONE mode" width="256" height="256"><figcaption>CW, TONE mode</figcaption></figure>
+  <figure class="shot"><img src="img/manual/cw-light.png" alt="The CW app flashing a message in LIGHT mode" width="256" height="256"><figcaption>LIGHT mode flashing a message</figcaption></figure>
+</div>
+<p>Type a message and the radio sends it as Morse, and it decodes Morse it hears. Out of the box, holding
+<kbd>=</kbd> opens CW. The first time, it asks for <b>your call sign</b> (<a href="#typing">typing</a>).</p>
+
+<h3>Modes (<kbd>*</kbd> steps through them)</h3>
+<table>
+  <tr><th>Mode</th><th>What it does</th></tr>
+  <tr><td>TONE</td><td>Morse as a tone over FM. Any FM radio hears it, and another WABI radio decodes it. Not allowed below 144.100 MHz (CW-only segment): you'll see CARRIER ONLY HERE.</td></tr>
+  <tr><td>CARRIER</td><td>Real on/off CW. Heard on a receiver in CW or SSB mode. Allowed anywhere in the ham bands. WABI doesn't decode carrier CW.</td></tr>
+  <tr><td>PRACTICE</td><td>Sends to the speaker only, nothing transmitted.</td></tr>
+  <tr><td>LIGHT</td><td>Flashes the message on the flashlight at SEND SPEED, silently, nothing transmitted. With LIGHT REPEAT it repeats until you press a key.</td></tr>
+</table>
+
+<h3>Keys</h3>
+<table>
+  <tr><th>Key</th><th>What it does</th><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>MENU</kbd></td><td>Type a message</td><td><kbd>6</kbd></td><td>AGN? (say again)</td></tr>
+  <tr><td><kbd>PTT</kbd></td><td>Send / stop</td><td><kbd>7</kbd></td><td>Slower please</td></tr>
+  <tr><td><kbd>1</kbd></td><td>The last message again</td><td><kbd>8</kbd></td><td>My call</td></tr>
+  <tr><td><kbd>2</kbd></td><td>CQ</td><td><kbd>9</kbd></td><td>SETUP</td></tr>
+  <tr><td><kbd>3</kbd></td><td>Answer a call (type their call)</td><td><kbd>0</kbd></td><td>Clear</td></tr>
+  <tr><td><kbd>4</kbd></td><td>RST report</td><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Speed (WPM)</td></tr>
+  <tr><td><kbd>5</kbd></td><td>73</td><td><kbd>*</kbd></td><td>Mode</td></tr>
+</table>
+<p>Any key stops a message being sent.</p>
+
+<h3>SETUP (<kbd>9</kbd>)</h3>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>MY CALL</td><td>Your call sign.</td></tr>
+  <tr><td>SEND SPEED</td><td>Words per minute (<kbd>#</kbd> faster, <kbd>*</kbd> slower).</td></tr>
+  <tr><td>PITCH</td><td>The tone: 500–1000 Hz. Use the same pitch on both radios for TONE decoding.</td></tr>
+  <tr><td>ADD MY CALL</td><td>Adds "DE yourcall K" at the end.</td></tr>
+  <tr><td>READ CW</td><td>Decode CW that's heard and show it.</td></tr>
+  <tr><td>LIGHT REPEAT</td><td>LIGHT mode: OFF, or flash again every 2, 5, 10, 30 or 60 s.</td></tr>
+</table>
+<div class="tip"><b>CW between two WABI radios:</b> both on the same frequency above 144.100, both in TONE, same
+PITCH, READ CW on. What one sends appears on the other's screen.</div>
+
+<!-- ======================================================================================= -->
+<h2 id="packet" class="newpage"><span class="num">15</span>PACKET and APRS</h2>
+<div class="gallery">
+  <figure class="shot"><img src="img/manual/packet.png" alt="PACKET as a TNC" width="256" height="256"><figcaption>MENU › PACKET</figcaption></figure>
+  <figure class="shot"><img src="img/manual/aprs.png" alt="APRS row: the TNC on the APRS frequency" width="256" height="256"><figcaption>MENU › APRS (the APRS frequency)</figcaption></figure>
+</div>
+<p>WABI has a 1200-baud packet TNC built in. Your phone does the rest with <b>PocketPacket</b> (Android), connected to
+the radio over Bluetooth: two-way APRS (beacons, messages, stations nearby) and full packet: connecting to nodes and
+BBSs, and Winlink. No DigiRig or cables.</p>
+<ol class="steps">
+  <li>On the radio open <b>MENU › APRS</b> (for APRS) or <b>MENU › PACKET</b> (packet, on the frequency you're on).</li>
+  <li>In PocketPacket pick <b>HRL-TNC</b> as the radio (Bluetooth KISS). The cable works as a KISS TNC too.</li>
+  <li>The screen counts TX, RX and fixed packets. EXIT leaves.</li>
+</ol>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>1</kbd></td><td>Go to PACKET FREQ (SYSTEM setting; 145.050 out of the box)</td></tr>
+  <tr><td><kbd>2</kbd></td><td>Go to APRS FREQ (SYSTEM setting; follows REGION)</td></tr>
+  <tr><td><kbd>*</kbd></td><td>Tune receive</td></tr>
+  <tr><td><kbd>0</kbd></td><td>Send a test packet (uses MY CALL from CW SETUP)</td></tr>
+  <tr><td><kbd>5</kbd></td><td>Sound on / off</td></tr>
+  <tr><td><kbd>9</kbd></td><td>Cable log on / off</td></tr>
+  <tr><td><kbd>EXIT</kbd></td><td>Leave</td></tr>
+</table>
+<ul>
+  <li><b>APRS FREQ</b> (SYSTEM): BY REGION is 144.390 in the US, 144.800 in Europe and most of the world, 145.175 in
+  Australia. Or pick 144.390, 144.800, 145.175, 144.575, 144.640 or 145.825 (ISS).</li>
+  <li><b>PACKET FREQ</b> (SYSTEM): 145.050, 145.010, 145.030, 145.070, 145.090, 144.650, 144.675 or 144.950.</li>
+  <li><b>Your APRS call and SSID</b> come from PocketPacket (APRS settings › APRS call, e.g. N0CALL-7), not the radio.</li>
+  <li>Packet and APRS always transmit on the frequency they hear (simplex), whatever repeater shift is on the VFO.</li>
+  <li><b>MSG ALERT</b> (SYSTEM): an APRS message to your call beeps, wakes the screen and shows who sent it.</li>
+  <li>The key lock doesn't stop packet or APRS unless LOCK PTT is on.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="scope"><span class="num">16</span>BAND SCOPE</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/scope.png" alt="BAND SCOPE" width="256" height="256"><figcaption>BAND SCOPE (also <kbd>#</kbd> then <kbd>5</kbd>)</figcaption></figure>
+  <div>
+    <p>A live spectrum of the frequencies around the selected side, to see where the activity is.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Move the view</td></tr>
+      <tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Centre frequency</td></tr>
+      <tr><td><kbd>*</kbd> / <kbd>#</kbd>+<kbd>DOWN</kbd></td><td>Smaller step (narrower view)</td></tr>
+      <tr><td><kbd>#</kbd>+<kbd>UP</kbd></td><td>Bigger step (wider view)</td></tr>
+      <tr><td><kbd>=</kbd></td><td>Freeze and listen on the centre; again to sweep</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Tune the side to the marked peak</td></tr>
+      <tr><td><kbd>PTT</kbd></td><td>Transmit on the centre frequency</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Leave</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="finder"><span class="num">17</span>SIGNAL FIND (frequency copy)</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/finder.png" alt="SIGNAL FIND" width="256" height="256"><figcaption>SIGNAL FIND (also <kbd>#</kbd> then <kbd>4</kbd>)</figcaption></figure>
+  <div>
+    <p>Copies another radio's frequency and tone. Hold the other radio close and press its PTT: WABI finds the
+    frequency and the CTCSS / DCS tone.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Save what was found (to the VFO or a channel)</td></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd>, <kbd>0</kbd>–<kbd>9</kbd></td><td>Pick the channel to save to</td></tr>
+      <tr><td><kbd>*</kbd></td><td>Search again</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Back</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="themes" class="newpage"><span class="num">18</span>THEMES and night mode</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/themes.png" alt="HRL THEMES" width="256" height="256"><figcaption>MENU › THEMES</figcaption></figure>
+  <div>
+    <p>15 HRL color themes, from DARK ORANGE (the default) to GREEN, BLUE, PURPLE, AMBER, RED, SYNTHWAVE, MIAMI VICE,
+    TRON, GAME BOY, VAPORWAVE, COMMODORE 64, HOT PINK and more. Each shows a preview.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Next theme</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Use it</td></tr>
+      <tr><td><kbd>3</kbd></td><td>The original colors</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Leave</td></tr>
+    </table>
+    <p>The power-on logo and the screensaver take your theme's colors.</p>
+  </div>
+</div>
+<h3>Night mode</h3>
+<p>Out of the box, a double press of <kbd>=</kbd>. The backlight goes to its lowest, the LEDs go off, key beeps
+stop, the power-on picture is skipped and a moon shows on the main screen. Do it again to leave. It's kept through
+power-off. You can put NIGHT MODE on any key in BUTTON MAP.</p>
+<h3>Screensaver</h3>
+<p>SYSTEM › SCREENSAVER: the HRL logo drifts around the screen when the radio is idle.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="bluetooth"><span class="num">19</span>Bluetooth</h2>
+<p>MENU › BLUETOOTH › <b>BLUETOOTH</b> ON keeps the radio ready for paired phones and computers. The first time a phone
+connects, the radio shows a six-digit code to type on the phone.</p>
+<ul>
+  <li><b>PocketPacket</b>: packet and APRS through the radio's TNC (pick HRL-TNC). See <a href="#packet">PACKET and APRS</a>.</li>
+  <li><b>Updates</b> from an Android phone in Chrome, on the flasher site's Update page.</li>
+  <li>Bluetooth uses a little battery: turn it off when you don't need it.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="system" class="newpage"><span class="num">20</span>SYSTEM settings</h2>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/system.png" alt="The SYSTEM section" width="256" height="256"><figcaption>MENU › SYSTEM</figcaption></figure>
+  <div><p>Settings for the whole radio. Numbers are the menu numbers: type them on any menu page to jump there.</p></div>
+</div>
+<table>
+  <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="n">42</td><td>VOLUME</td><td>Speaker volume, 0–15.</td></tr>
+  <tr><td class="n">43</td><td>MIC GAIN</td><td>Adjust what you send, −15 to +15 from the radio's calibration.</td></tr>
+  <tr><td class="n">44</td><td>BEEP</td><td>Key beeps.</td></tr>
+  <tr><td class="n">45</td><td>START SOUND</td><td>The HRL Morse sound at power-on.</td></tr>
+  <tr><td class="n">46</td><td>BACKLIGHT</td><td>How long the screen stays lit. The first key press only lights it.</td></tr>
+  <tr><td class="n">47</td><td>BRIGHTNESS</td><td>100%, 50%, 25%, 10%.</td></tr>
+  <tr><td class="n">48</td><td>SHOW A AS</td><td>Side A's big text: NAME, FREQ or NUMBER.</td></tr>
+  <tr><td class="n">49</td><td>SHOW B AS</td><td>The same for side B.</td></tr>
+  <tr><td class="n">50</td><td>S-METER</td><td>Signal meter as BARS, S-UNITS or DBM.</td></tr>
+  <tr><td class="n">51</td><td>MSG ALERT</td><td>Alert for APRS messages to your call.</td></tr>
+  <tr><td class="n">52</td><td>APRS FREQ</td><td>BY REGION or a fixed APRS frequency (<a href="#packet">PACKET and APRS</a>).</td></tr>
+  <tr><td class="n">53</td><td>PACKET FREQ</td><td>The packet frequency for PACKET's key 1.</td></tr>
+  <tr><td class="n">54</td><td>POWER-ON PIC</td><td>HRL LOGO (default), RADIO'S (the picture stored in the radio, e.g. Baofeng's) or OFF.</td></tr>
+  <tr><td class="n">55</td><td>BATTERY</td><td>Battery shown as an ICON, percent or volts.</td></tr>
+  <tr><td class="n">56</td><td>BATTERY INFO</td><td>Voltage, percent, time left and drain.</td></tr>
+  <tr><td class="n">57</td><td>BAT TRIM</td><td>Correct the voltage reading against a meter (±500 mV).</td></tr>
+  <tr><td class="n">58</td><td>BAT SIZE</td><td>Your battery's capacity, for the time-left estimate.</td></tr>
+  <tr><td class="n">59</td><td>BAT SAVE</td><td>Receiver power saving when idle: OFF, 1:1, 1:2, 1:4.</td></tr>
+  <tr><td class="n">60</td><td>SLEEP</td><td>Sleep after no use: OFF, 1–30 min, 1 h, 2 h.</td></tr>
+  <tr><td class="n">61</td><td>CHG SLEEP</td><td>OFF: never sleeps by itself while charging.</td></tr>
+  <tr><td class="n">62</td><td>AWAKE LED</td><td>Green LED blinks every 5 s while the radio is awake.</td></tr>
+  <tr><td class="n">63</td><td>SLEEP NOW</td><td>Sleep right away (see <a href="#power">Battery and power</a>).</td></tr>
+  <tr><td class="n">64</td><td>AUTO LOCK</td><td>Lock the keys by themselves after a while.</td></tr>
+  <tr><td class="n">65</td><td>LOCK PTT</td><td>The key lock locks PTT (and app transmissions) too.</td></tr>
+  <tr><td class="n">66</td><td>AM FIX</td><td>Better AM reception (airband).</td></tr>
+  <tr><td class="n">67</td><td>MENU EXIT</td><td>The menu closes after this long without a key.</td></tr>
+  <tr><td class="n">68</td><td>RADIO NAME</td><td>The radio's name (shown to Bluetooth devices).</td></tr>
+  <tr><td class="n">69</td><td>BUTTON MAP</td><td>What the side keys do (<a href="#buttonmap">next section</a>).</td></tr>
+  <tr><td class="n">70</td><td>SCREENSAVER</td><td>The drifting HRL logo when idle.</td></tr>
+  <tr><td class="n">71</td><td>TASK MANAGER</td><td>Memory, storage, CPU load and the installed apps.</td></tr>
+  <tr><td class="n">72</td><td>HOME APP</td><td>Open an app at power-on instead of the main screen (NORMAL = the main screen).</td></tr>
+</table>
+
+<!-- ======================================================================================= -->
+<h2 id="buttonmap"><span class="num">21</span>BUTTON MAP</h2>
+<p>MENU › SYSTEM › BUTTON MAP sets what these do on the main screen:</p>
+<table>
+  <tr><th>Key</th><th>Out of the box</th></tr>
+  <tr><td><kbd>=</kbd> PRESS</td><td>WEATHER</td></tr>
+  <tr><td><kbd>=</kbd> DOUBLE</td><td>NIGHT MODE</td></tr>
+  <tr><td><kbd>=</kbd> HOLD</td><td>CW</td></tr>
+  <tr><td>LAMP PRESS</td><td>LAMP (off / on / SOS)</td></tr>
+  <tr><td><kbd>A/B</kbd> HOLD</td><td>NONE</td></tr>
+  <tr><td><kbd>V/M</kbd> HOLD</td><td>NONE</td></tr>
+  <tr><td><kbd>MENU</kbd> HOLD</td><td>NONE</td></tr>
+</table>
+<p><b>Choices:</b> NONE, MONITOR (open while held, on a hold), SCAN, A/B, VFO/MR, W/N, POWER, LAMP, WATCH MODE, KEY LOCK,
+SQUELCH +, SQUELCH −, REVERSE, CH TO VFO, TEMP SKIP, NIGHT MODE, PACE NEXT, PACE TO P, and any app (FM RADIO, WEATHER,
+CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES...). A hold with nothing set works as a press.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="power" class="newpage"><span class="num">22</span>Battery and power</h2>
+<ul>
+  <li><b>Power:</b> the volume knob switches the radio fully on and off. Settings are saved as you change them and at
+  power-off.</li>
+  <li><b>Battery level:</b> top right as an icon, percent or volts (SYSTEM › BATTERY). Red and blinking when low.
+  SYSTEM › BATTERY INFO gives the details.</li>
+  <li><b>BAT SAVE:</b> after 10 s idle on the main screen, the receiver listens 100 ms and rests 1, 2 or 4 × 100 ms
+  (A and B in turn with dual watch).</li>
+  <li><b>SLEEP / SLEEP NOW:</b> the backlight blinks for 10 s, then the screen goes off and the receiver checks every
+  3 s. The green LED blinks every 5 s. A signal, a key, PTT or plugging in the charger wakes it.</li>
+  <li><b>Low battery:</b> under 5% "BATTERY LOW" and a beep every minute; transmit is refused unless you switched the
+  radio on with <kbd>=</kbd> held.</li>
+  <li><b>Empty:</b> at 6.0 V for 30 s it says <code>EMPTY: KEY = 5 MIN</code>, beeping. Press a key for five more
+  minutes, as often as you like; otherwise it saves everything and switches off. It restarts on the charger.</li>
+  <li><b>Power-on picture:</b> SYSTEM › POWER-ON PIC. The HRL logo is built in and follows your theme. The radio's
+  own picture is never changed, so Baofeng's firmware still shows it if you go back.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="typing"><span class="num">23</span>Typing text</h2>
+<p>Channel names, call signs and CW messages type the same way, like an old phone:</p>
+<table>
+  <tr><th>Key</th><th>In a text field</th></tr>
+  <tr><td><kbd>2</kbd>–<kbd>9</kbd></td><td>Letters: 2 = A B C 2, 3 = D E F 3, … 7 = P Q R S 7, 9 = W X Y Z 9. Press again within 1 s for the next; a pause or another key moves on.</td></tr>
+  <tr><td><kbd>0</kbd></td><td>Space, then 0</td></tr>
+  <tr><td><kbd>1</kbd></td><td>Marks: . - / , ? ! ' + # * ( ), then 1</td></tr>
+  <tr><td><kbd>#</kbd></td><td>Letters ↔ numbers (ABC / 123 shows)</td></tr>
+  <tr><td><kbd>*</kbd></td><td>Delete the last character</td></tr>
+  <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Change the last character</td></tr>
+  <tr><td><kbd>MENU</kbd></td><td>Done (save / send)</td></tr>
+  <tr><td><kbd>EXIT</kbd></td><td>Cancel</td></tr>
+</table>
+<p>A call sign takes capitals, digits and "-" (so N0CALL-7 works); a channel name also takes spaces and a few marks.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="chirp"><span class="num">24</span>CHIRP and the computer</h2>
+<ul>
+  <li><b>CHIRP:</b> use CHIRP's <b>Baofeng UV-5R Mini</b> driver over the K1 cable to read and write channels, as with
+  stock firmware. It works from any screen.</li>
+  <li><b>Packet over the cable:</b> the cable works as a KISS TNC while PACKET or APRS is open.</li>
+  <li><b>Updates:</b> the flasher site's Update page (cable or Bluetooth), or <code>hrl-install.py</code>.</li>
+</ul>
+
+<!-- ======================================================================================= -->
+<h2 id="trouble" class="newpage"><span class="num">25</span>Troubleshooting</h2>
+<h4>The flasher says "No radio in update mode answered"</h4>
+<ul>
+  <li>Push the plug in harder, until it clicks and sits flush (take any case off). If the page says only its own ping
+  comes back, that's this: a half-seated plug.</li>
+  <li>Make sure the radio shows UPDATE: hold PTT and <kbd>=</kbd> while switching on (PTT B on Hardware V1.0 radios).</li>
+  <li>Close CHIRP and anything else using the cable. Try another USB port.</li>
+</ul>
+<h4>The radio stopped part-way, or the screen is black</h4>
+<p>Leave the cable in, switch off, switch on with no keys held, and press Flash again with the same choices. Still
+stuck? Press <b>Download the byte log</b> and send it to <a href="mailto:contact@bubs-garage.com">contact@bubs-garage.com</a>.</p>
+<h4>The Update page says "this firmware has no patch updates"</h4>
+<p>Refresh the page (Ctrl+Shift+R) and connect again. If the radio is still on Baofeng's firmware, use New install.</p>
+<h4>A red warning triangle, and settings don't save</h4>
+<p>The radio's memory chip or calibration wasn't read. Make sure you're on the latest WABI (it accepts all the memory
+chips these radios ship with). If it stays, check MENU › ABOUT › 1 SYSTEM INFO and send a photo.</p>
+<h4>HAM BANDS ONLY when sending packet or APRS</h4>
+<p>The frequency is outside the ham bands. On the latest WABI packet and APRS always send simplex, so a repeater
+shift no longer causes it. Check APRS FREQ / PACKET FREQ and REGION.</p>
+<h4>CARRIER ONLY HERE in CW</h4>
+<p>You're below 144.100 MHz, the CW-only segment. Press <kbd>*</kbd> for CARRIER, or move above 144.100 to use TONE.</p>
+<h4>PTT A and PTT B seem swapped</h4>
+<p>Radios with Hardware V1.0 have them the other way round. NRF V0.27 hardware V1.0 radios have their own choice on
+the New install page that swaps them back.</p>
+<h4>APRS shows my call with no SSID</h4>
+<p>Set it in PocketPacket: APRS settings › APRS call (e.g. N0CALL-7).</p>
+<h4>Can I go back to Baofeng's firmware?</h4>
+<p>Yes: New install page › Advanced › Flash Baofeng's stock firmware.</p>
+
+<!-- ======================================================================================= -->
+<h2 id="credits"><span class="num">26</span>Credits and licence</h2>
+<p>WABI is made by Hamer Radio Labs, a Bub's Garage project
+(<a href="https://www.bubs-garage.com">bubs-garage.com</a>). It's built on Open UV-5R Mini by MegaTheLEGEND and
+contributors (<a href="https://github.com/MegaTheLEGEND/Open-UV5R-Mini">github.com/MegaTheLEGEND/Open-UV5R-Mini</a>),
+under the MIT licence with the Commons Clause: free to use and share, not to be sold. The update loader is MM9PDY's,
+from Codeplug Studio.</p>
+<p>Baofeng didn't make WABI and doesn't support it. This is hobby firmware with no warranty; flashing any radio
+carries some risk. Questions, bugs and ideas: <a href="mailto:contact@bubs-garage.com">contact@bubs-garage.com</a>.</p>
+
+<footer>
+  WABI by Hamer Radio Labs · a Bub's Garage project · 73 de KO6GVH
+  <a class="top noprint" href="#about">Back to the top ↑</a>
+</footer>
+</main>
+</body>
+</html>
