@@ -317,7 +317,7 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
 <h2 id="channel" class="newpage"><span class="num">07</span>CHANNEL settings</h2>
 <div class="fig">
   <figure class="shot"><img src="img/manual/channel.png" alt="The CHANNEL section" width="256" height="256"><figcaption>MENU › CHANNEL</figcaption></figure>
-  <div><p>These apply to the selected side: its VFO, or the channel it's on.</p></div>
+  <div><p>These apply to the selected side: its VFO, or the channel it's on. On a channel, changes to the tones, shift, offset, bandwidth, squelch, step, power and modulation are saved to that channel straight away, so they are still there after the radio is switched off.</p></div>
 </div>
 <table>
   <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
@@ -344,7 +344,8 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <li>The radio holds <b>999 channels</b>, the same memory Baofeng's firmware uses, so your existing channels stay.</li>
   <li><kbd>V/M</kbd> switches a side to channel mode. UP/DOWN go through the filled channels; three digits jump to one.</li>
   <li><b>Save a channel:</b> set up the VFO (frequency, tones, shift, power), then CHANNEL › SAVE CH.</li>
-  <li><b>Edit a channel:</b> <kbd>#</kbd> then <kbd>V/M</kbd> copies it into the VFO; change it and SAVE CH over the same number.</li>
+  <li><b>Change a channel in place:</b> on the channel, change RX TONE, TX TONE, SHIFT, OFFSET or BANDWIDTH in MENU › CHANNEL. It is saved to the channel right away. A receive-only channel stays receive-only: set POWER to turn its transmit on.</li>
+  <li><b>Edit a channel from the VFO:</b> <kbd>#</kbd> then <kbd>V/M</kbd> copies it into the VFO; change it and SAVE CH over the same number.</li>
   <li><b>Display:</b> SYSTEM › SHOW A AS / SHOW B AS picks NAME, FREQ or NUMBER as the big text for each side.</li>
   <li><b>Zones:</b> SCAN › ZONE steps through the zones set up from the computer; ALL shows every channel.</li>
   <li>CHIRP's UV-5R Mini driver reads and writes the channels over the cable (see <a href="#chirp">CHIRP</a>).</li>

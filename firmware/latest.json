@@ -1,7 +1,7 @@
 {
-  "version": "1.5.20",
-  "file": "hrl-1.5.20.bin",
-  "sha256": "ed0c3310ccaeb85f9f63f4ec46775c6739eb1dcf89543f79292620ca78221426",
-  "date": "2026-12-28",
-  "notes": "BAND SCOPE and SIGNAL FIND on the main menu; # then 4 and # then 5 open them. The full WABI manual is on this site."
+  "version": "1.5.21",
+  "file": "hrl-1.5.21.bin",
+  "sha256": "01e85048b8fa375215780c32c93b93c2ac2bd7c03cfdcd357873950254e578be",
+  "date": "2026-12-29",
+  "notes": "In channel mode, tone, shift, offset and bandwidth changes now stay with the channel after power off."
 }

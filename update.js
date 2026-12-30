@@ -134,6 +134,7 @@ async function update(kind) {
     const m = e.name === 'NotFoundError' ? 'nothing was picked.' : e.message;
     log('Stopped: ' + m);
     status('Stopped: ' + m, 'bad');
+    if (e.name === 'NotFoundError' && kind === 'ble') log('Radio not in the list? Don\'t pair it in your phone or computer\'s Bluetooth settings: if it is paired there, "forget" it, then try again and pick it from this page\'s list. Bluetooth must be on in the radio. Brave: turn on brave://flags/#brave-web-bluetooth-api. iPhone and iPad browsers can\'t do Bluetooth: use the cable or an Android phone or computer.');
     if (/open/i.test(m) && kind !== 'ble') log('Another program probably has the cable open (CHIRP, a serial monitor, or this page in another tab). Close it and try again.');
   }
   if (link) try { await link.close(); } catch { /* */ }
