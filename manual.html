@@ -160,7 +160,8 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 2px solid var(--frame)
       <li>NOAA and Canada weather, FM broadcast radio with RDS</li>
       <li>BAND SCOPE, SIGNAL FIND (frequency copy) and tone scan</li>
       <li>PACE channel plans on one button</li>
-      <li>Dual watch, scanning, zones, 999 channels</li>
+      <li>Dual watch, scanning, zones, 999 channels, a channel-only mode</li>
+      <li>An automatic CW ID, tones typed on the keypad, automatic repeater offset</li>
       <li>15 color themes, night mode, the HRL power-on logo</li>
       <li>Updates over the cable or Bluetooth that keep your settings</li>
       <li>SSB and AM receive, the transmit frequency shown while you transmit</li>
@@ -323,8 +324,8 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
   <tr><td class="n">01</td><td>FREQUENCY</td><td>The side's frequency: UP/DOWN steps, or type six digits.</td></tr>
   <tr><td class="n">02</td><td>CH NAME</td><td>Name the channel you're on (<a href="#typing">typing</a>); MENU saves it.</td></tr>
-  <tr><td class="n">03</td><td>RX TONE</td><td>CTCSS or DCS tone needed to open the squelch (OFF = carrier squelch).</td></tr>
-  <tr><td class="n">04</td><td>TX TONE</td><td>CTCSS or DCS tone sent while transmitting (repeater access tone).</td></tr>
+  <tr><td class="n">03</td><td>RX TONE</td><td>CTCSS or DCS tone needed to open the squelch (OFF = carrier squelch). UP/DOWN steps, or type it (below).</td></tr>
+  <tr><td class="n">04</td><td>TX TONE</td><td>CTCSS or DCS tone sent while transmitting (repeater access tone). UP/DOWN steps, or type it (below).</td></tr>
   <tr><td class="n">05</td><td>SHIFT</td><td>Repeater shift: OFF, + or −.</td></tr>
   <tr><td class="n">06</td><td>OFFSET</td><td>How far the transmit frequency moves with SHIFT on (0.600 MHz is usual on 2 m, 5 MHz on 70 cm).</td></tr>
   <tr><td class="n">07</td><td>TX POWER</td><td>LOW, MID or HIGH.</td></tr>
@@ -337,6 +338,10 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <tr><td class="n">14</td><td>SAVE CH</td><td>Save the VFO's settings as a channel: pick a slot (NEW = the next free one, or type its number) and press MENU.</td></tr>
   <tr><td class="n">15</td><td>DEL CH</td><td>Delete the channel you're on (asks SURE?).</td></tr>
 </table>
+<p><b>Typing a tone:</b> on RX TONE or TX TONE press MENU to edit, then type it on the keypad, as on Baofeng's own firmware.
+CTCSS is typed without the dot: <kbd>8</kbd><kbd>8</kbd><kbd>5</kbd> for 88.5, <kbd>1</kbd><kbd>0</kbd><kbd>0</kbd><kbd>0</kbd>
+for 100.0. DCS is its three digits: <kbd>0</kbd><kbd>2</kbd><kbd>3</kbd> for D023N. <kbd>*</kbd> sets OFF, <kbd>#</kbd> switches
+a DCS code between normal (N) and inverted (I). After a 3-second pause the next digit starts a new tone. MENU keeps it.</p>
 
 <!-- ======================================================================================= -->
 <h2 id="memory"><span class="num">08</span>Channels and memory</h2>
@@ -347,7 +352,10 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <li><b>Change a channel in place:</b> on the channel, change RX TONE, TX TONE, SHIFT, OFFSET or BANDWIDTH in MENU › CHANNEL. It is saved to the channel right away. A receive-only channel stays receive-only: set POWER to turn its transmit on.</li>
   <li><b>Edit a channel from the VFO:</b> <kbd>#</kbd> then <kbd>V/M</kbd> copies it into the VFO; change it and SAVE CH over the same number.</li>
   <li><b>Display:</b> SYSTEM › SHOW A AS / SHOW B AS picks NAME, FREQ or NUMBER as the big text for each side.</li>
-  <li><b>Zones:</b> SCAN › ZONE steps through the zones set up from the computer; ALL shows every channel.</li>
+  <li><b>Zones:</b> SCAN › ZONE steps through the zones; ALL shows every channel. CHIRP can't set zones (its UV-5R Mini
+  driver has no zone field, and a CSV only holds channels). Program your channels in CHIRP, then set up the zones with the
+  CPS in the Tools tab of the Open-UV5R-Mini web page, or with MM9PDY's Codeplug Studio. Both write the zone table WABI reads.
+  For a plain scan list, SCAN ADD on each channel, or SCAN FROM / SCAN TO for a range, works without zones.</li>
   <li>CHIRP's UV-5R Mini driver reads and writes the channels over the cable (see <a href="#chirp">CHIRP</a>).</li>
 </ul>
 
@@ -376,7 +384,7 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <tr><th>#</th><th>Setting</th><th>What it does</th></tr>
   <tr><td class="n">16</td><td>A/B</td><td>The selected side.</td></tr>
   <tr><td class="n">17</td><td>MEMORY</td><td>VFO or channel mode for the selected side.</td></tr>
-  <tr><td class="n">18</td><td>WATCH MODE</td><td><b>SINGLE VFO</b>: only the active side shown. <b>SINGLE WATCH</b>: both shown, the active one heard. <b>DUAL WATCH</b>: both shown and heard: while the active side is quiet the radio checks the other, and that side turns green when it opens.</td></tr>
+  <tr><td class="n">18</td><td>WATCH MODE</td><td><b>SINGLE VFO</b>: only the active side shown, and both PTTs transmit on it. <b>SINGLE WATCH</b>: both shown, the active one heard. <b>DUAL WATCH</b>: both shown and heard: while the active side is quiet the radio checks the other, and that side turns green when it opens.</td></tr>
   <tr><td class="n">19</td><td>SCAN</td><td>Start scanning: the VFO over its range, or (channel mode) the channels with SCAN ADD on.</td></tr>
   <tr><td class="n">20</td><td>SCAN MODE</td><td>What a scan does on a signal. TIME: moves on after 5 s. CARRIER: moves on 2 s after the signal goes. SEARCH: stops.</td></tr>
   <tr><td class="n">21</td><td>SCAN FROM</td><td>Bottom of the VFO scan range (MHz).</td></tr>
@@ -403,7 +411,7 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
       <li><b>LOCKED</b>: nowhere (receive only)</li>
       <li><b>HAM</b>: the amateur bands of your region</li>
       <li><b>GMRS</b>: the GMRS channels (PMR446 in EU/UK, UHF CB in AU)</li>
-      <li><b>HAM+GMRS</b>: both (the default)</li>
+      <li><b>HAM+GMRS</b>: both (the default, also set the first time WABI starts on a radio, whatever the firmware before had chosen)</li>
       <li><b>UNLOCKED</b>: everywhere the radio can (never AM or airband)</li>
     </ul>
     <p><b>REGION</b> (US, EU/UK, AU, ITU) sets which bands those mean, and the APRS frequency.</p>
@@ -517,7 +525,8 @@ PITCH, READ CW on. What one sends appears on the other's screen.</div>
 the radio over Bluetooth: two-way APRS (beacons, messages, stations nearby) and full packet: connecting to nodes and
 BBSs, and Winlink. No DigiRig or cables.</p>
 <ol class="steps">
-  <li>On the radio open <b>MENU › APRS</b> (for APRS) or <b>MENU › PACKET</b> (packet, on the frequency you're on).</li>
+  <li>On the radio open <b>MENU › APRS</b> (for APRS, on APRS FREQ) or <b>MENU › PACKET</b> (packet, on PACKET FREQ: 145.050
+  unless you chose another). When it closes the radio goes back to the frequency it was on.</li>
   <li>In PocketPacket pick <b>HRL-TNC</b> as the radio (Bluetooth KISS). The cable works as a KISS TNC too.</li>
   <li>The screen counts TX, RX and fixed packets. EXIT leaves.</li>
 </ol>
@@ -651,7 +660,26 @@ connects, the radio shows a six-digit code to type on the phone.</p>
   <tr><td class="n">70</td><td>SCREENSAVER</td><td>The drifting HRL logo when idle.</td></tr>
   <tr><td class="n">71</td><td>TASK MANAGER</td><td>Memory, storage, CPU load and the installed apps.</td></tr>
   <tr><td class="n">72</td><td>HOME APP</td><td>Open an app at power-on instead of the main screen (NORMAL = the main screen).</td></tr>
+  <tr><td class="n">73</td><td>CHANNEL ONLY</td><td>ON: channel mode only, like a part 90 or 95 radio (below).</td></tr>
+  <tr><td class="n">74</td><td>CW ID</td><td>OFF, 5 MIN or 10 MIN: sends MY CALL in Morse after you transmit (below).</td></tr>
+  <tr><td class="n">75</td><td>AUTO OFFSET</td><td>ON: a typed frequency gets the band plan's repeater shift (below).</td></tr>
 </table>
+
+<h3>CHANNEL ONLY, CW ID and AUTO OFFSET</h3>
+<ul>
+  <li><b>CHANNEL ONLY</b> (73): the radio stays on its programmed channels. V/M and <kbd>#</kbd> <kbd>V/M</kbd> won't switch to
+  VFO mode, and a side left in VFO mode goes back to a channel within a second. Good for a loaner radio or a net, where
+  nobody should be typing in frequencies. It needs at least one channel. Set it OFF to get the VFO back.</li>
+  <li><b>CW ID</b> (74): sends your call sign (MY CALL in CW SETUP) in Morse, 20 words a minute as an 800 Hz tone, on the
+  frequency you're on. It goes after you've transmitted: once the channel has been quiet for 2 seconds, then at most every
+  5 or 10 minutes while the radio keeps transmitting, so the first transmission, a long contact and its end are all covered.
+  It never sends while the radio is idle. Two WABI radios as a cross-band repeater can ID themselves this way. Pressing PTT
+  stops an ID at once. Set MY CALL first: with no call it sends nothing. It obeys TX LOCK like any transmission.</li>
+  <li><b>AUTO OFFSET</b> (75): with REGION US, typing a frequency on the main screen sets the shift the ARRL band plan uses
+  there: − 600 kHz on 145.100–145.500 and 146.600–146.995, + 600 kHz on 146.000–146.395 and 147.000–147.395, + 5 MHz on
+  442–445 and − 5 MHz on 447–450. Elsewhere it is simplex. Check it against your local repeater list: some repeaters use
+  an odd split. Tuning with UP/DOWN doesn't change the shift.</li>
+</ul>
 
 <!-- ======================================================================================= -->
 <h2 id="buttonmap"><span class="num">21</span>BUTTON MAP</h2>

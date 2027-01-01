@@ -1,7 +1,7 @@
 {
-  "version": "1.5.21",
-  "file": "hrl-1.5.21.bin",
-  "sha256": "01e85048b8fa375215780c32c93b93c2ac2bd7c03cfdcd357873950254e578be",
-  "date": "2026-12-29",
-  "notes": "In channel mode, tone, shift, offset and bandwidth changes now stay with the channel after power off."
+  "version": "1.5.22",
+  "file": "hrl-1.5.22.bin",
+  "sha256": "fea0bb6f5bc308aa930a3d596646260b222148a700e66e07ba9b564a255052c9",
+  "date": "2027-01-01",
+  "notes": "CHANNEL ONLY, CW ID, AUTO OFFSET, tones typed on the keypad, PACKET on PACKET FREQ, TX LOCK first start, Open-UV5R-Mini fixes."
 }
