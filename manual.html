@@ -641,7 +641,7 @@ connects, the radio shows a six-digit code to type on the phone.</p>
   <tr><td class="n">51</td><td>MSG ALERT</td><td>Alert for APRS messages to your call.</td></tr>
   <tr><td class="n">52</td><td>APRS FREQ</td><td>BY REGION or a fixed APRS frequency (<a href="#packet">PACKET and APRS</a>).</td></tr>
   <tr><td class="n">53</td><td>PACKET FREQ</td><td>The packet frequency for PACKET's key 1.</td></tr>
-  <tr><td class="n">54</td><td>POWER-ON PIC</td><td>HRL LOGO (default), RADIO'S (the picture stored in the radio, e.g. Baofeng's) or OFF.</td></tr>
+  <tr><td class="n">54</td><td>POWER-ON PIC</td><td>HRL LOGO (default), RADIO'S (the picture stored in the radio: one you uploaded on the Update page, or Baofeng's) or OFF.</td></tr>
   <tr><td class="n">55</td><td>BATTERY</td><td>Battery shown as an ICON, percent or volts.</td></tr>
   <tr><td class="n">56</td><td>BATTERY INFO</td><td>Voltage, percent, time left and drain.</td></tr>
   <tr><td class="n">57</td><td>BAT TRIM</td><td>Correct the voltage reading against a meter (±500 mV).</td></tr>
@@ -713,8 +713,10 @@ CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES, and HEARD, the list of recent recep
   radio on with <kbd>=</kbd> held.</li>
   <li><b>Empty:</b> at 6.0 V for 30 s it says <code>EMPTY: KEY = 5 MIN</code>, beeping. Press a key for five more
   minutes, as often as you like; otherwise it saves everything and switches off. It restarts on the charger.</li>
-  <li><b>Power-on picture:</b> SYSTEM › POWER-ON PIC. The HRL logo is built in and follows your theme. The radio's
-  own picture is never changed, so Baofeng's firmware still shows it if you go back.</li>
+  <li><b>Power-on picture:</b> SYSTEM › POWER-ON PIC. The HRL logo is built in and follows your theme. To show your
+  own picture (a callsign, a logo, a photo), upload it on the flasher's Update page under <b>Power-on picture</b>: it
+  shows a preview at the radio's size and sets POWER-ON PIC to RADIO'S for you. WABI never changes the radio's picture
+  by itself, so Baofeng's firmware still shows Baofeng's logo if you go back and never sent one.</li>
 </ul>
 
 <!-- ======================================================================================= -->

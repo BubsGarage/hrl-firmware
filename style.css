@@ -64,3 +64,10 @@ nav.top a[aria-current="page"] { color: var(--hot); border-bottom: 3px solid var
 .card:hover, .card:focus-visible { border-color: var(--hot); outline: none; }
 
 canvas.pic { display: block; width: 192px; height: 192px; image-rendering: pixelated; margin: .5rem 0; border-radius: 6px; background: #000; }
+
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0 6px;
+  padding: 26px 16px; border: 3px dashed var(--hot); background: #111; text-align: center; cursor: pointer; }
+.drop .big { font-size: 20px; font-weight: 800; color: var(--hot); }
+.drop:hover, .drop.over, .drop:focus-within { background: #1c1408; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pics { margin: 0; }

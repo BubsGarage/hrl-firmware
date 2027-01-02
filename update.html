@@ -26,7 +26,8 @@
 </header>
 <p class="note">Radio still on Baofeng's firmware? Use <a href="install.html">New install</a> instead.</p>
 
-<p class="note">Looking for the power-on logo? <a href="#logo">Jump to Power-on logo</a>: HRL logo, the radio's own picture, or none.</p>
+<p class="note"><b>Want your own picture at power-on?</b> <a href="#logo">Upload your own power-on picture</a>: your
+callsign, a logo or a photo.</p>
 
 <section id="update">
   <h2>Update it</h2>
@@ -69,38 +70,64 @@
 </section>
 
 <section id="logo">
-  <h2>Power-on logo</h2>
-  <p><b>WABI 1.5.17 and later show the HRL logo at power-on by themselves,</b> on new installs and updates alike,
-  in your theme's colors. Nothing to do here. The radio's own picture (Baofeng's logo, or one you set) stays in its
-  memory untouched: <b>MENU › SYSTEM › POWER-ON PIC</b> picks HRL LOGO, RADIO'S (that picture) or OFF.</p>
-  <p>The buttons below are for older versions, and for saving or putting back the radio's own picture. A picture put
-  on here switches POWER-ON PIC to RADIO'S, so the radio shows it.</p>
+  <h2>Power-on picture: put your own on</h2>
+  <p class="lead">Any picture you like can show when the radio switches on: your callsign, your club's logo, a photo.
+  Pick it below, check how it will look, and send it over the cable. It takes about half a minute.</p>
+
   <div class="step"><span class="n">1</span>
-    <div><b>Radio on, main screen, cable in</b>
-      <p>On a computer with Chrome or Edge. Close any app on the radio (PACKET holds the cable) and CHIRP.</p>
+    <div><b>Choose your picture</b>
+      <label id="drop" class="drop" for="f-pic">
+        <input type="file" id="f-pic" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp">
+        <span class="big">Click to choose a picture</span>
+        <span>or drag one here. PNG, JPG, GIF, WEBP or BMP, any size.</span>
+      </label>
+      <p class="small">The radio's screen is a 128 × 128 square, so square pictures with bold shapes and big letters
+      look best. Small text won't be readable.</p>
     </div>
   </div>
+
   <div class="step"><span class="n">2</span>
-    <div><b>Press the button and pick the cable's port</b>
-      <canvas id="logo-preview" width="128" height="128" class="pic" aria-label="The HRL power-on logo"></canvas>
-      <div class="buttons">
-        <button id="b-logo-hrl">Put the HRL logo on</button>
+    <div><b>Check how it will look on the radio</b>
+      <figure class="pics"><canvas id="pic-preview" width="128" height="128" class="pic" aria-label="Your picture, as the radio will show it"></canvas>
+        <figcaption id="pic-name" class="small">No picture chosen yet</figcaption></figure>
+      <div class="choice" role="radiogroup" aria-label="How the picture fits the screen">
+        <label><input type="radio" name="fit" value="cover" checked> Fill the screen (edges may be cut)</label>
+        <label><input type="radio" name="fit" value="contain"> Show all of it (black bars)</label>
       </div>
-      <p class="small">The radio's own picture is read first and downloaded as <code>radio-power-on-picture.bin</code>.
-      Keep it: the picture belongs to the radio, so Baofeng's stock firmware would show the HRL logo too until you put
-      it back.</p>
-      <details class="own">
-        <summary>Save or put back the radio's own picture</summary>
-        <div class="buttons">
-          <button id="b-logo-save">Save the radio's picture</button>
-          <button id="b-logo-back">Put a saved picture back</button>
-          <input type="file" id="f-logo" accept=".bin" hidden>
-        </div>
-      </details>
+    </div>
+  </div>
+
+  <div class="step"><span class="n">3</span>
+    <div><b>Send it to the radio</b>
+      <p>Radio on at the main screen, cable in, on a computer with Chrome or Edge. Close any app on the radio (PACKET
+      holds the cable) and CHIRP. Press the button and pick the cable's port.</p>
+      <div class="buttons">
+        <button id="b-pic" disabled>Put my picture on the radio</button>
+      </div>
+      <p class="small">WABI 1.5.17 and later switch <b>MENU › SYSTEM › POWER-ON PIC</b> to <b>RADIO'S</b> by themselves,
+      so you see it at the next power-on. The picture that was there before is read first and downloaded as
+      <code>radio-power-on-picture.bin</code>, so you can put it back.</p>
       <progress id="logo-progress" max="1" value="0"></progress>
       <div id="logo-status" class="status"></div>
     </div>
   </div>
+
+  <h3>Back to the HRL logo, or Baofeng's</h3>
+  <p>The HRL logo is built into WABI and never needs sending: on the radio, <b>MENU › SYSTEM › POWER-ON PIC</b> picks
+  <b>HRL LOGO</b>, <b>RADIO'S</b> (the picture you sent, or Baofeng's) or <b>OFF</b>.</p>
+  <details class="own">
+    <summary>More: put the HRL logo in the radio's picture, or save and restore the radio's picture</summary>
+    <canvas id="logo-preview" width="128" height="128" class="pic" aria-label="The HRL power-on logo"></canvas>
+    <div class="buttons">
+      <button id="b-logo-hrl" class="ghost">Put the HRL logo in the radio's picture</button>
+      <button id="b-logo-save" class="ghost">Save the radio's picture</button>
+      <button id="b-logo-back" class="ghost">Put a saved picture back</button>
+      <input type="file" id="f-logo" accept=".bin" hidden>
+    </div>
+    <p class="small">For WABI before 1.5.17, which shows only the radio's picture. A saved picture is a
+    <code>.bin</code> file from this page; to go back to Baofeng's logo, put back the
+    <code>radio-power-on-picture.bin</code> saved the first time.</p>
+  </details>
 </section>
 
 <footer>

@@ -1,4 +1,4 @@
-// HRL Firmware: the power-on picture (Update page). The radio keeps a 128 x 128 picture in its own memory chip and
+// WABI: the power-on picture (Update page). Your own picture, or the HRL logo. The radio keeps a 128 x 128 picture in its own memory chip and
 // shows it at power-on before WABI's screen; Baofeng ships its logo there. This writes the HRL logo in its place, or
 // puts back a picture saved from the radio first. Cable only: the programming protocol's "P"/"Q" (lib/radio.js).
 import { WebSerialLink } from './lib/flasher.js';
@@ -23,10 +23,17 @@ function download(bytes, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-function buttons(on) { for (const b of ['b-logo-hrl', 'b-logo-save', 'b-logo-back']) $(b).disabled = !on; }
+let pic = null, picFile = null;    // the chosen picture, converted for the radio
+let busy = false;
+function buttons(on) {
+  busy = !on;
+  for (const b of ['b-logo-hrl', 'b-logo-save', 'b-logo-back']) $(b).disabled = !on || !('serial' in navigator);
+  $('b-pic').disabled = !on || !pic || !('serial' in navigator);
+}
 const progress = p => { $('logo-progress').value = p; };
 
 async function job(what, fn) {
+  saved = null;
   buttons(false);
   say(what + '...');
   try { await withLink(fn); }
@@ -49,7 +56,9 @@ async function backup(link, logo) {
   const pix = await readPicture(link, { progress: p => progress(p / 3) });
   const same = pix.every((v, i) => v === logo[i]);
   const blank = pix.every(v => v === 0xFF);
-  if (!same && !blank) {
+  let hrl = false;
+  try { const h = await hrlLogo(); hrl = pix.every((v, i) => v === h[i]); } catch { /* */ }
+  if (!same && !blank && !hrl) {
     saved = pix;
     download(pix, 'radio-power-on-picture.bin');
   }
@@ -83,8 +92,36 @@ $('f-logo').addEventListener('change', () => {
   }).finally(() => { $('f-logo').value = ''; });
 });
 
+// Your own picture: chosen or dropped, previewed at the radio's size, then sent.
+const fit = () => document.querySelector('input[name=fit]:checked').value;
+async function choose(f) {
+  if (!f) return;
+  if (!f.type.startsWith('image/')) { say('That is not a picture: choose a PNG, JPG, GIF, WEBP or BMP.', 'bad'); return; }
+  try {
+    pic = await pictureFrom(f, fit()); picFile = f;
+    drawRgb565($('pic-preview'), pic);
+    $('pic-name').textContent = f.name + ': this is how the radio will show it';
+    say('Looks right? Press "Put my picture on the radio".');
+  } catch { pic = null; say('That picture could not be read: try another, or save it as PNG or JPG.', 'bad'); }
+  buttons(!busy);
+}
+$('f-pic').addEventListener('change', () => choose($('f-pic').files[0]));
+for (const r of document.querySelectorAll('input[name=fit]')) r.addEventListener('change', () => picFile && choose(picFile));
+const drop = $('drop');
+for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); });
+for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); choose(e.dataTransfer.files[0]); });
+
+$('b-pic').addEventListener('click', () => job('Putting your picture on', async link => {
+  const mine = pic;
+  if (await backup(link, mine)) { progress(1); say('This picture is already on the radio.', 'good'); return; }
+  await writePicture(link, mine, { progress: p => progress(1 / 3 + p * 2 / 3) });
+  say('Done and read back. Switch the radio off and on to see it.' +
+      (saved ? ' The picture that was there was saved as radio-power-on-picture.bin: keep it to put it back.' : ''), 'good');
+}));
+
 if (!('serial' in navigator)) {
   buttons(false);
-  say('The power-on picture is set over the cable: open this page in Chrome or Edge on a computer.');
+  say('You can choose and preview a picture here, but sending it needs the cable: open this page in Chrome or Edge on a computer.');
 }
 preview();
