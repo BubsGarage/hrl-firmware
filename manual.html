@@ -132,6 +132,7 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 2px solid var(--frame)
     <li><a href="#packet">PACKET and APRS</a></li>
     <li><a href="#scope">BAND SCOPE</a></li>
     <li><a href="#finder">SIGNAL FIND (frequency copy)</a></li>
+    <li><a href="#apps">APPS (by W2KRR)</a></li>
     <li><a href="#themes">THEMES and night mode</a></li>
     <li><a href="#bluetooth">Bluetooth</a></li>
     <li><a href="#system">SYSTEM settings</a></li>
@@ -303,16 +304,16 @@ and run <code>python3 hrl-install.py</code> with the radio on and the cable in.<
   <figure class="shot"><img src="img/manual/menu.png" alt="The main menu" width="256" height="256"><figcaption>MENU: sections and apps on one page</figcaption></figure>
   <div>
     <p>Press <kbd>MENU</kbd>. The first page holds the settings sections and the apps:</p>
-    <p><b>CHANNEL · SCAN · TRANSMIT · FM RADIO · WEATHER · CW · PACKET · APRS · BAND SCOPE · SIGNAL FIND · BLUETOOTH ·
-    THEMES · SYSTEM · ABOUT</b></p>
+    <p><b>CHANNEL · SCAN · TRANSMIT · FM RADIO · WEATHER · CW · PACKET · APRS · BAND SCOPE · SIGNAL FIND · APPS ·
+    BLUETOOTH · THEMES · SYSTEM · ABOUT</b></p>
     <p>UP/DOWN to move, MENU to open, EXIT to go back. Settings are numbered straight through the sections
-    (CHANNEL 1–15, SCAN 16–26, TRANSMIT 27–40, BLUETOOTH 41, SYSTEM 42–72). <b>Type a number on any menu page</b> to
+    (CHANNEL 1–15, SCAN 16–26, TRANSMIT 27–40, BLUETOOTH 41, SYSTEM 42–76, BUTTON MAP 77–83, then the apps in <a href="#apps">APPS</a> from 84). <b>Type a number on any menu page</b> to
     jump to that setting: two digits, or one digit and MENU.</p>
     <p>On a setting, MENU opens it: UP/DOWN change it, MENU keeps it, EXIT cancels. The menu closes by itself after
     MENU EXIT (SYSTEM).</p>
   </div>
 </div>
-<p><b>ABOUT</b> shows the firmware version and the radio kind. In ABOUT, <kbd>1</kbd> opens SYSTEM INFO.</p>
+<p><b>ABOUT</b> shows the firmware version and the radio kind. In ABOUT, <kbd>1</kbd> opens SYSTEM INFO, whose START row says why the radio last restarted (CRASH and an address, or SAFE ST): worth a photo if your radio ever restarts by itself.</p>
 
 <!-- ======================================================================================= -->
 <h2 id="channel" class="newpage"><span class="num">07</span>CHANNEL settings</h2>
@@ -412,7 +413,7 @@ a DCS code between normal (N) and inverted (I). After a 3-second pause the next 
       <li><b>HAM</b>: the amateur bands of your region</li>
       <li><b>GMRS</b>: the GMRS channels (PMR446 in EU/UK, UHF CB in AU)</li>
       <li><b>HAM+GMRS</b>: both (the default, also set the first time WABI starts on a radio, whatever the firmware before had chosen)</li>
-      <li><b>UNLOCKED</b>: everywhere the radio can (never AM or airband)</li>
+      <li><b>UNLOCKED</b>: everywhere the radio can (never AM or airband). Use this for marine channels or any other band. Where you may transmit is up to your licence and your country's rules: in the US, for instance, marine VHF is meant for type-accepted marine radios, except in an emergency.</li>
     </ul>
     <p><b>REGION</b> (US, EU/UK, AU, ITU) sets which bands those mean, and the APRS frequency.</p>
   </div>
@@ -588,7 +589,77 @@ BBSs, and Winlink. No DigiRig or cables.</p>
 </div>
 
 <!-- ======================================================================================= -->
-<h2 id="themes" class="newpage"><span class="num">18</span>THEMES and night mode</h2>
+<h2 id="apps" class="newpage"><span class="num">18</span>APPS</h2>
+<p>The APPS folder on the menu's first page holds apps that other hams wrote for WABI. Their numbers come after every
+setting (84 on), so the settings keep theirs. Hold the flashlight key in an app for its help page.</p>
+<p><b>These three apps are by Ryan, W2KRR</b> (<a href="https://www.instagram.com/amateurradiowaves/">@amateurradiowaves</a>
+on Instagram), who gave WABI permission to include them. Thank you, Ryan. DOPPLER and WX ALERT are his own work and
+are in WABI with his permission given to WABI alone; they aren't under WABI's licence, so ask him before using them
+anywhere else. SSTV+ is his version of the SSTV app by Ondřej Koloničný, OK1CDJ, from the
+<a href="https://github.com/MegaTheLEGEND/UV-5R-Mini-Apps">Open UV-5R Mini apps</a>; W2KRR added the satellite
+presets, the Doppler sweep and the pass length.</p>
+
+<h3>DOPPLER</h3>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/doppler.png" alt="DOPPLER" width="256" height="256"><figcaption>DOPPLER, before a pass</figcaption></figure>
+  <div>
+    <p>Follows a satellite's downlink through a pass. Pick the satellite, press MENU when it rises: the radio starts
+    10 kHz above its frequency and steps down to 10 kHz below over the pass, quickest in the middle, as the real shift
+    goes. It's a set curve, not worked out from the orbit, so a low pass can drift a little; the PASS length is yours
+    to set. It listens only.</p>
+    <p>Satellites: ISS SSTV 437.550, ISS VOICE 437.800, SO-50 436.795, AO-91 145.960, RS18S 437.350, RS40S 437.625,
+    RS95S 436.950.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Pick the satellite</td></tr>
+      <tr><td><kbd>4</kbd> <kbd>6</kbd></td><td>Pass length, 30 s a press, 5 to 12 minutes (9 to start)</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Start at rise; again to stop. A beep at the end of the pass</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Back. The radio stays on the last frequency</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>WX ALERT</h3>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/wxalert.png" alt="WX ALERT" width="256" height="256"><figcaption>WX ALERT</figcaption></figure>
+  <div>
+    <p>NOAA Weather Radio in one press: when it opens it listens to all seven channels and stays on the strongest.
+    It plays the broadcast; it doesn't decode the 1050 Hz alert tone or SAME codes, so for an alarm that wakes you,
+    a weather radio is still the tool. (WEATHER on the menu is WABI's own weather radio.)</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Next or last channel</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Look for the strongest again</td></tr>
+      <tr><td><kbd>EXIT</kbd></td><td>Back. The radio stays on the weather channel</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>SSTV+</h3>
+<div class="fig">
+  <figure class="shot"><img src="img/manual/sstvplus.png" alt="SSTV+" width="256" height="256"><figcaption>SSTV+, waiting for a picture</figcaption></figure>
+  <div>
+    <p>Receives SSTV pictures (Robot 36 and PD120, as the ISS sends them) and draws them on the screen, with nothing to
+    solder. OK1CDJ's web page <a href="https://uv5r-sstv.ok1cdj.com/">uv5r-sstv.ok1cdj.com</a> takes them over
+    Bluetooth (the radio shows up as UV5R SSTV) and keeps them. It listens only. The second line shows the mode and
+    rows, and BT OK once the page is connected.</p>
+    <p>Presets on V/M: ISS 145.800, VFO, a typed frequency, ISS 437.550, RS18 437.350, RS40 437.625, RS95 436.950,
+    RS90 437.180, RS38 437.825, RS27 436.125, RS57 436.080, RS58 435.290, SONATE 145.880.</p>
+    <table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>V/M</kbd></td><td>Next preset</td></tr>
+      <tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Six digits: a frequency in kHz (130 to 520 MHz); EXIT drops them</td></tr>
+      <tr><td><kbd>UP</kbd> <kbd>DOWN</kbd></td><td>Tune 2.5 kHz up or down, up to 15 kHz, for the Doppler shift</td></tr>
+      <tr><td><kbd>MENU</kbd></td><td>Doppler sweep on or off: +10 kHz to −10 kHz over the pass, a step every 5 s</td></tr>
+      <tr><td><kbd>A/B</kbd></td><td>Pass length: 7, 9 or 11 minutes</td></tr>
+      <tr><td><kbd>#</kbd></td><td>What the phone gets: 128 or 320 points a row</td></tr>
+      <tr><td><kbd>*</kbd></td><td>Clear the picture</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================================================================================= -->
+<h2 id="themes" class="newpage"><span class="num">19</span>THEMES and night mode</h2>
 <div class="fig">
   <figure class="shot"><img src="img/manual/themes.png" alt="HRL THEMES" width="256" height="256"><figcaption>MENU › THEMES</figcaption></figure>
   <div>
@@ -612,7 +683,7 @@ power-off. You can put NIGHT MODE on any key in BUTTON MAP.</p>
 <p>SYSTEM › SCREENSAVER: the HRL logo drifts around the screen when the radio is idle.</p>
 
 <!-- ======================================================================================= -->
-<h2 id="bluetooth"><span class="num">19</span>Bluetooth</h2>
+<h2 id="bluetooth"><span class="num">20</span>Bluetooth</h2>
 <p>MENU › BLUETOOTH › <b>BLUETOOTH</b> ON keeps the radio ready for paired phones and computers. The first time a phone
 connects, the radio shows a six-digit code to type on the phone.</p>
 <ul>
@@ -622,7 +693,7 @@ connects, the radio shows a six-digit code to type on the phone.</p>
 </ul>
 
 <!-- ======================================================================================= -->
-<h2 id="system" class="newpage"><span class="num">20</span>SYSTEM settings</h2>
+<h2 id="system" class="newpage"><span class="num">21</span>SYSTEM settings</h2>
 <div class="fig">
   <figure class="shot"><img src="img/manual/system.png" alt="The SYSTEM section" width="256" height="256"><figcaption>MENU › SYSTEM</figcaption></figure>
   <div><p>Settings for the whole radio. Numbers are the menu numbers: type them on any menu page to jump there.</p></div>
@@ -663,6 +734,7 @@ connects, the radio shows a six-digit code to type on the phone.</p>
   <tr><td class="n">73</td><td>CHANNEL ONLY</td><td>ON: channel mode only, like a part 90 or 95 radio (below).</td></tr>
   <tr><td class="n">74</td><td>CW ID</td><td>OFF, 5 MIN or 10 MIN: sends MY CALL in Morse after you transmit (below).</td></tr>
   <tr><td class="n">75</td><td>AUTO OFFSET</td><td>ON: a typed frequency gets the band plan's repeater shift (below).</td></tr>
+  <tr><td class="n">76</td><td>DTMF BALANCE</td><td>EVEN (as before), or LOW +2 / +4 / +6 DB: the low tone of each DTMF digit sent louder. Try it if a repeater or EchoLink node takes * and # but not the digits.</td></tr>
 </table>
 
 <h3>CHANNEL ONLY, CW ID and AUTO OFFSET</h3>
@@ -682,7 +754,7 @@ connects, the radio shows a six-digit code to type on the phone.</p>
 </ul>
 
 <!-- ======================================================================================= -->
-<h2 id="buttonmap"><span class="num">21</span>BUTTON MAP</h2>
+<h2 id="buttonmap"><span class="num">22</span>BUTTON MAP</h2>
 <p>MENU › SYSTEM › BUTTON MAP sets what these do on the main screen:</p>
 <table>
   <tr><th>Key</th><th>Out of the box</th></tr>
@@ -699,7 +771,7 @@ SQUELCH +, SQUELCH −, REVERSE, CH TO VFO, TEMP SKIP, NIGHT MODE, PACE NEXT, PA
 CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES, and HEARD, the list of recent receptions, which is on no menu). A hold with nothing set works as a press.</p>
 
 <!-- ======================================================================================= -->
-<h2 id="power" class="newpage"><span class="num">22</span>Battery and power</h2>
+<h2 id="power" class="newpage"><span class="num">23</span>Battery and power</h2>
 <ul>
   <li><b>Power:</b> the volume knob switches the radio fully on and off. Settings are saved as you change them and at
   power-off.</li>
@@ -720,7 +792,7 @@ CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES, and HEARD, the list of recent recep
 </ul>
 
 <!-- ======================================================================================= -->
-<h2 id="typing"><span class="num">23</span>Typing text</h2>
+<h2 id="typing"><span class="num">24</span>Typing text</h2>
 <p>Channel names, call signs and CW messages type the same way, like an old phone:</p>
 <table>
   <tr><th>Key</th><th>In a text field</th></tr>
@@ -736,7 +808,7 @@ CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES, and HEARD, the list of recent recep
 <p>A call sign takes capitals, digits and "-" (so N0CALL-7 works); a channel name also takes spaces and a few marks.</p>
 
 <!-- ======================================================================================= -->
-<h2 id="chirp"><span class="num">24</span>CHIRP and the computer</h2>
+<h2 id="chirp"><span class="num">25</span>CHIRP and the computer</h2>
 <ul>
   <li><b>CHIRP:</b> use CHIRP's <b>Baofeng UV-5R Mini</b> driver over the K1 cable to read and write channels, as with
   stock firmware. It works from any screen.</li>
@@ -745,7 +817,7 @@ CW, PACKET, BAND SCOPE, SIGNAL FIND, THEMES, and HEARD, the list of recent recep
 </ul>
 
 <!-- ======================================================================================= -->
-<h2 id="trouble" class="newpage"><span class="num">25</span>Troubleshooting</h2>
+<h2 id="trouble" class="newpage"><span class="num">26</span>Troubleshooting</h2>
 <h4>The flasher says "No radio in update mode answered"</h4>
 <ul>
   <li>Push the plug in harder, until it clicks and sits flush (take any case off). If the page says only its own ping
@@ -775,12 +847,16 @@ the New install page that swaps them back.</p>
 <p>Yes: New install page › Advanced › Flash Baofeng's stock firmware.</p>
 
 <!-- ======================================================================================= -->
-<h2 id="credits"><span class="num">26</span>Credits and licence</h2>
+<h2 id="credits"><span class="num">27</span>Credits and licence</h2>
 <p>WABI is made by Hamer Radio Labs, a Bub's Garage project
 (<a href="https://www.bubs-garage.com">bubs-garage.com</a>). It's built on Open UV-5R Mini by MegaTheLEGEND and
 contributors (<a href="https://github.com/MegaTheLEGEND/Open-UV5R-Mini">github.com/MegaTheLEGEND/Open-UV5R-Mini</a>),
 under the MIT licence with the Commons Clause: free to use and share, not to be sold. The update loader is MM9PDY's,
 from Codeplug Studio.</p>
+<p>The apps DOPPLER, WX ALERT and SSTV+ are by Ryan, W2KRR
+(<a href="https://www.instagram.com/amateurradiowaves/">@amateurradiowaves</a>), in WABI with the permission he gave to
+WABI alone; they aren't under WABI's licence. SSTV+ is built on the SSTV app by Ondřej Koloničný, OK1CDJ, from the
+<a href="https://github.com/MegaTheLEGEND/UV-5R-Mini-Apps">Open UV-5R Mini apps</a> (MIT licence with the Commons Clause).</p>
 <p>Baofeng didn't make WABI and doesn't support it. This is hobby firmware with no warranty; flashing any radio
 carries some risk. Questions, bugs and ideas: <a href="mailto:contact@bubs-garage.com">contact@bubs-garage.com</a>.</p>
 

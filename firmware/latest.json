@@ -1,7 +1,7 @@
 {
-  "version": "1.5.23",
-  "file": "hrl-1.5.23.bin",
-  "sha256": "27c48c223858bcc2f10f5dd69fc111b716d7d10ad167d58a1890781205d20cfc",
-  "date": "2027-01-01",
-  "notes": "The right version on ABOUT again (1.5.21 and 1.5.22 showed 1.5.20); HEARD in BUTTON MAP."
+  "version": "1.5.24",
+  "file": "hrl-1.5.24.bin",
+  "sha256": "dafa7d425b8fc151efda6288291c915410d671e7ae55e0aa38ed936ac222194b",
+  "date": "2027-01-02",
+  "notes": "APPS back on the menu with W2KRR's DOPPLER, WX ALERT and SSTV+; first key only lights a dark screen; DTMF BALANCE; SYSTEM INFO shows the last restart's cause."
 }
